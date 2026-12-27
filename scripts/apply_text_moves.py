@@ -17,6 +17,10 @@ Fields of one move:
 
 Ayahs of one surah with the same text are one group: removing text from
 ``from`` removes it from the whole group.
+
+``data/text_copies.json`` lists ayahs that take their text from another edition
+of the same book in this repository, because the edition itself has no correct
+text for them.
 """
 
 import argparse
@@ -25,6 +29,7 @@ from collections import defaultdict
 from pathlib import Path
 
 DEFAULT_MOVES = "data/text_moves.json"
+DEFAULT_COPIES = "data/text_copies.json"
 
 
 def parse_key(key):
@@ -126,16 +131,22 @@ def write_changes(edition_dir, before, after):
     changed = sorted(key for key in after if after[key] != before.get(key))
     for surah, ayah in changed:
         path = edition_dir / str(surah) / f"{ayah}.json"
-        if not path.exists():
-            raise ValueError(f"{path} does not exist")
         write_json(path, {"text": after[surah, ayah], "ayah": ayah, "surah": surah})
     for surah in sorted({surah for surah, _ in changed}):
         path = edition_dir / f"{surah}.json"
         index = json.loads(path.read_text())
-        items = index["ayahs"] if isinstance(index, dict) else index
-        for item in items:
-            item["text"] = after[surah, item["ayah"]]
-        write_json(path, index)
+        items = [
+            {"text": after[key], "ayah": key[1], "surah": surah} for key in sorted(after) if key[0] == surah
+        ]
+        write_json(path, {**index, "ayahs": items} if isinstance(index, dict) else items)
+
+        empty_path = edition_dir / str(surah) / "empty_ayahs.json"
+        if empty_path.exists():
+            empty = [item for item in json.loads(empty_path.read_text()) if (surah, item["ayah"]) not in after]
+            if empty:
+                write_json(empty_path, empty)
+            else:
+                empty_path.unlink()
     return changed
 
 
@@ -143,19 +154,26 @@ def main():
     parser = argparse.ArgumentParser(description="Move misplaced tafsir text to the correct ayahs.")
     parser.add_argument("--tafsir-root", default="tafsir")
     parser.add_argument("--moves", default=DEFAULT_MOVES)
+    parser.add_argument("--copies", default=DEFAULT_COPIES)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    for slug, moves in load_moves(args.moves).items():
-        edition_dir = Path(args.tafsir_root) / slug
-        before = read_edition(edition_dir)
+    root = Path(args.tafsir_root)
+    moves = load_moves(args.moves)
+    copies = load_moves(args.copies)
+    for slug in sorted({*moves, *copies}):
+        before = read_edition(root / slug)
         after = dict(before)
-        skipped = apply_moves(after, moves)
+        skipped = apply_moves(after, moves.get(slug, []))
+        for copy in copies.get(slug, []):
+            other = read_edition(root / copy["from_slug"])
+            for key in map(parse_key, copy["ayahs"]):
+                after[key] = other[key]
         if args.dry_run:
-            changed = [key for key in after if after[key] != before[key]]
+            changed = [key for key in after if after[key] != before.get(key)]
         else:
-            changed = write_changes(edition_dir, before, after)
-        print(f"{slug}: {len(moves) - len(skipped)} moves matched, {len(skipped)} skipped, {len(changed)} ayahs changed")
+            changed = write_changes(root / slug, before, after)
+        print(f"{slug}: {len(skipped)} moves skipped, {len(changed)} ayahs changed")
 
 
 if __name__ == "__main__":

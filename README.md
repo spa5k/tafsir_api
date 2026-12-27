@@ -301,15 +301,14 @@ These public projects use the Tafsir API data. To add your project, [open an iss
 
 ## Known data issues
 
-Some upstream sources attach commentary to the wrong ayah. We do not write or reword tafsir text ourselves. When the correct text is in the same edition under a nearby ayah, we move it to the right ayah and list the move in [`data/text_moves.json`](data/text_moves.json). When the correct text is not in the source, we leave the ayah empty and list it in that surah's `empty_ayahs.json` and in [`data/known_source_errors.json`](data/known_source_errors.json). We report each issue upstream.
+Some upstream sources attach commentary to the wrong ayah. We do not write or reword tafsir text ourselves. When the correct text is in the same edition under a nearby ayah, we move it to the right ayah and list the move in [`data/text_moves.json`](data/text_moves.json). When another edition of the same book in this repository has the correct text, we copy it from there and list the ayahs in [`data/text_copies.json`](data/text_copies.json). When the correct text is not in the source, we leave the ayah empty and list it in that surah's `empty_ayahs.json` and in [`data/known_source_errors.json`](data/known_source_errors.json). We report each issue upstream.
 
 | Edition | Ayahs left empty | Problem in the source | Upstream report |
 | ------- | ---------------- | --------------------- | --------------- |
 | `ur-tafsir-bayan-ul-quran`, `tafsir-bayan-ul-quran` | 43 ayahs: 13:1, 20:1, 21:1, 26:1–3, 28:1–2, 29:1, 30:1–2, 32:1–2, 61:1, 71:1–2, 72:1, 74:1, 81:1–3, 82:1–4, 86:1–3, 91:1, 93:1, 95:1–2, 96:1–3, 100:1, 101:1, 105:1, 106:1, 110:1–2, 111:1–2 | Grouped with the last ayah of the previous surah. The text is the commentary on that previous ayah. | [QUL #1055](https://github.com/TarteelAI/quranic-universal-library/issues/1055) |
 | `en-tafsir-al-mukhtasar` | 2:3, 4:98, 14:49, 37:165, 42:49 | Grouped with the next ayah. The text explains only the next ayah. | [QUL #968](https://github.com/TarteelAI/quranic-universal-library/issues/968) |
-| `ar-tafseer-al-saddi` | 2:52–53, 2:103, 23:38 | The source has only a placeholder character. | [#66](https://github.com/spa5k/tafsir_api/issues/66) |
-| `ur-tafseer-ibn-e-kaseer` | 5:2–3 | The source has only a placeholder character. | [#66](https://github.com/spa5k/tafsir_api/issues/66) |
 | `serbian-mokhtasar` | 42:3 | The source has only one letter. | [#66](https://github.com/spa5k/tafsir_api/issues/66) |
+| `ar-tafsir-al-baghawi` | 64:3 | The source has only the end of the commentary on 64:2. | [#66](https://github.com/spa5k/tafsir_api/issues/66) |
 
 If you find a problem in the data, please [open an issue](https://github.com/spa5k/tafsir_api/issues). Include the edition slug and the ayah.
 
@@ -326,7 +325,7 @@ Most editions are generated from [QUL](https://qul.tarteel.ai/resources) SQLite 
 3. `scripts/import_altafsir.py` imports English tafsirs from [altafsir.com](https://www.altafsir.com/) (for example Asbab Al-Nuzul by Al-Wahidi, id 86). It checks the title and copyright footer of every page, so text from another tafsir cannot get in.
 4. `scripts/check_tafsir_data.py` validates the generated tree (indexes match the per-ayah files, no empty text, no stale `empty_ayahs` entries, and the ayahs in `data/known_source_errors.json` stay empty).
 
-`data/text_moves.json` lists text that the source files under the wrong ayah. The QUL importer applies these moves, and `scripts/apply_text_moves.py` applies them to the existing tree.
+`data/text_moves.json` lists text that the source files under the wrong ayah. The QUL importer applies these moves, and `scripts/apply_text_moves.py` applies them to the existing tree. The script also applies `data/text_copies.json`, for the editions that do not come from QUL.
 
 `data/known_source_errors.json` lists ayahs where the upstream text belongs to a different ayah. The importers leave these ayahs empty. See [Known data issues](#known-data-issues).
 

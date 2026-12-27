@@ -313,7 +313,8 @@ def main():
         for key in known_errors.get(resource["slug"], ()):
             texts.pop(key, None)
         if not texts:
-            raise RuntimeError(f"{resource['slug']}: the database has no text")
+            print(f"warning: {resource['slug']}: the database has no text, keeping the current files")
+            continue
         for move in apply_moves(texts, text_moves.get(resource["slug"], [])):
             print(f"warning: {resource['slug']} {move['from']}: text move no longer matches the source")
         stats[resource["slug"]] = write_tafsir(args.output_root, resource["slug"], texts, surahs)

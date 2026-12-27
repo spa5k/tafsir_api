@@ -17,21 +17,15 @@
     "ayahs": ["2:3", "4:98", "14:49", "37:165", "42:49"]
   },
   {
-    "slugs": ["ar-tafseer-al-saddi"],
-    "reason": "The source has only a placeholder character and no commentary.",
-    "upstream": "https://github.com/spa5k/tafsir_api/issues/66",
-    "ayahs": ["2:52", "2:53", "2:103", "23:38"]
-  },
-  {
-    "slugs": ["ur-tafseer-ibn-e-kaseer"],
-    "reason": "The source has only a placeholder character and no commentary.",
-    "upstream": "https://github.com/spa5k/tafsir_api/issues/66",
-    "ayahs": ["5:2", "5:3"]
-  },
-  {
     "slugs": ["serbian-mokhtasar"],
     "reason": "The source has only a placeholder character and no commentary.",
     "upstream": "https://github.com/spa5k/tafsir_api/issues/66",
     "ayahs": ["42:3"]
+  },
+  {
+    "slugs": ["ar-tafsir-al-baghawi"],
+    "reason": "The source has only the end of the commentary on the previous ayah.",
+    "upstream": "https://github.com/spa5k/tafsir_api/issues/66",
+    "ayahs": ["64:3"]
   }
 ]
