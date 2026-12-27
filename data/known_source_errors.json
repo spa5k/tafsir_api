@@ -27,5 +27,11 @@
     "reason": "The source has only the end of the commentary on the previous ayah.",
     "upstream": "https://github.com/spa5k/tafsir_api/issues/66",
     "ayahs": ["64:3"]
+  },
+  {
+    "slugs": ["tafsir-ibn-uthaymeen"],
+    "reason": "The source has only a footnote number and no commentary.",
+    "upstream": "https://github.com/spa5k/tafsir_api/issues/66",
+    "ayahs": ["31:7", "31:8", "31:9", "31:10"]
   }
 ]

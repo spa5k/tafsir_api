@@ -6,7 +6,7 @@ Checks performed for every edition:
 * each ``<surah>.json`` index matches the per-ayah files (allowing the legacy
   ``{ "ayahs": [...] }`` wrapper and unsorted legacy indexes)
 * an ayah never has both a per-ayah file and an ``empty_ayahs.json`` entry
-* per-ayah files never contain empty text
+* per-ayah files never contain empty text or only a placeholder such as ``×``
 * ayahs listed in ``data/known_source_errors.json`` stay empty
 
 Coverage gaps (ayahs without text and without an ``empty_ayahs.json`` entry)
@@ -54,6 +54,8 @@ def read_ayah_items(surah_dir):
         text = data.get("text")
         if not text or not text.strip():
             raise ValueError(f"{path} has empty text")
+        if sum(character.isalpha() for character in text) < 2:
+            raise ValueError(f"{path} has only a placeholder: {text!r}")
         items.append({"text": text, "ayah": int(path.stem), "surah": int(surah_dir.name)})
     return sorted(items, key=lambda item: item["ayah"])
 

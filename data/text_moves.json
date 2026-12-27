@@ -1492,5 +1492,415 @@
     "start": "The Prophet's Decision is Better\n\nAllah said,\n\nوَاعْلَمُوا أ",
     "mode": "replace",
     "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "2:98",
+    "to": [
+      "2:97"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "2:100",
+    "to": [
+      "2:99"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "4:175",
+    "to": [
+      "4:174"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "11:80",
+    "to": [
+      "11:79"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "18:86",
+    "to": [
+      "18:85"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "18:90",
+    "to": [
+      "18:89"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "18:93",
+    "to": [
+      "18:92"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "20:88",
+    "to": [
+      "20:87"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "23:82",
+    "to": [
+      "23:81"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "36:78",
+    "to": [
+      "36:77"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "37:170",
+    "to": [
+      "37:167",
+      "37:168",
+      "37:169"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "40:52",
+    "to": [
+      "40:51"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "44:3",
+    "to": [
+      "44:2"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "44:35",
+    "to": [
+      "44:34"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "53:32",
+    "to": [
+      "53:31"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "68:15",
+    "to": [
+      "68:14"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "74:35",
+    "to": [
+      "74:33",
+      "74:34"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "75:23",
+    "to": [
+      "75:22"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "77:30",
+    "to": [
+      "77:29"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "78:18",
+    "to": [
+      "78:17"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-tahrir-al-tanwir",
+    "from": "74:35",
+    "to": [
+      "74:32"
+    ],
+    "mode": "append",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-al-saddi",
+    "from": "43:42",
+    "to": [
+      "43:43"
+    ],
+    "start": "وأما أنت { فَاسْتَمْسِكْ بِالَّذِي أُوحِيَ إِلَيْكَ } فعلا و",
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-al-saddi",
+    "from": "43:41",
+    "to": [
+      "43:42"
+    ],
+    "start": "{ أَوْ نُرِيَنَّكَ الَّذِي وَعَدْنَاهُمْ } من العذاب { فَإِن",
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-al-saddi",
+    "from": "43:40",
+    "to": [
+      "43:41"
+    ],
+    "start": "{ فَإِمَّا نَذْهَبَنَّ بِكَ فَإِنَّا مِنْهُمْ مُنْتَقِمُونَ",
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-al-saddi",
+    "from": "43:39",
+    "to": [
+      "43:40"
+    ],
+    "start": "يقول تعالى لرسوله صلى الله عليه وسلم، مسليا له عن امتناع الم",
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-al-saddi",
+    "from": "43:38",
+    "to": [
+      "43:39"
+    ],
+    "start": "وقوله تعالى: { وَلَنْ يَنْفَعَكُمُ الْيَوْمَ إِذْ ظَلَمْتُمْ",
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-al-saddi",
+    "from": "43:37",
+    "to": [
+      "43:38"
+    ],
+    "start": "وأما حاله، إذا جاء ربه في الآخرة، فهو شر الأحوال، وهو: إظهار",
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-al-saddi",
+    "from": "43:36",
+    "to": [
+      "43:37"
+    ],
+    "start": "{ وَإِنَّهُمْ لَيَصُدُّونَهُمْ عَنِ السَّبِيلِ } أي: الصراط",
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-al-saddi",
+    "from": "43:35",
+    "to": [
+      "43:36"
+    ],
+    "start": "يخبر تعالى عن عقوبته البليغة، لمن أعرض عن ذكره، فقال: { وَمَ",
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-al-saddi",
+    "from": "43:34",
+    "to": [
+      "43:35"
+    ],
+    "start": "ولجعل لهم { زخرفا } أي: لزخرف لهم دنياهم بأنواع الزخارف، وأع",
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-al-saddi",
+    "from": "43:33",
+    "to": [
+      "43:34"
+    ],
+    "start": "{ وَلِبُيُوتِهِمْ أَبْوَابًا وَسُرُرًا عَلَيْهَا يَتَّكِئُون",
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-al-saddi",
+    "from": "43:32",
+    "to": [
+      "43:33"
+    ],
+    "start": "يخبر تعالى بأن الدنيا لا تسوى عنده شيئا، وأنه لولا لطفه ورحم",
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-al-saddi",
+    "from": "43:31",
+    "to": [
+      "43:32"
+    ],
+    "start": "قال اللّه ردا لاقتراحهم: { أَهُمْ يَقْسِمُونَ رَحْمَةَ رَبِّ",
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "ar-tafseer-al-saddi",
+    "from": "43:55",
+    "to": [
+      "43:56"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "al-kashshaf-al-zamakhshari",
+    "from": "7:106",
+    "to": [
+      "7:107",
+      "7:108"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "al-kashshaf-al-zamakhshari",
+    "from": "26:225",
+    "to": [
+      "26:224"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "al-kashshaf-al-zamakhshari",
+    "from": "29:51",
+    "to": [
+      "29:50"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "al-kashshaf-al-zamakhshari",
+    "from": "44:43",
+    "to": [
+      "44:47",
+      "44:48",
+      "44:49",
+      "44:50"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "al-kashshaf-al-zamakhshari",
+    "from": "54:6",
+    "to": [
+      "54:7",
+      "54:8"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "al-kashshaf-al-zamakhshari",
+    "from": "80:40",
+    "to": [
+      "80:41",
+      "80:42"
+    ],
+    "mode": "replace",
+    "keep": true
+  },
+  {
+    "slug": "al-kashshaf-al-zamakhshari",
+    "from": "26:223",
+    "end": "\n\n3153",
+    "mode": "trim"
+  },
+  {
+    "slug": "al-kashshaf-al-zamakhshari",
+    "from": "29:49",
+    "end": "\n\n3388",
+    "mode": "trim"
+  },
+  {
+    "slug": "tafsir-ibn-uthaymeen",
+    "from": "31:6",
+    "end": "\n\n3470",
+    "mode": "trim"
+  },
+  {
+    "slug": "tafsir-ibn-juzay",
+    "from": "94:5",
+    "to": [
+      "94:6",
+      "94:7",
+      "94:8"
+    ],
+    "mode": "replace",
+    "keep": true
   }
 ]
