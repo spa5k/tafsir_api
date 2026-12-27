@@ -8,7 +8,7 @@ import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from apply_text_moves import apply_moves, load_moves
+from apply_text_moves import apply_copies, apply_moves, load_known_errors, load_moves
 
 
 BLOCK_TAG_RE = re.compile(r"</?(?:p|div|br|li|ul|ol|h[1-6])[^>]*>", re.IGNORECASE)
@@ -28,16 +28,8 @@ def parse_args():
     parser.add_argument("--output-root", default="tafsir")
     parser.add_argument("--known-errors", default="data/known_source_errors.json")
     parser.add_argument("--text-moves", default="data/text_moves.json")
+    parser.add_argument("--text-copies", default="data/text_copies.json")
     return parser.parse_args()
-
-
-def load_known_errors(path):
-    """Map slug -> ayah keys whose upstream text belongs to a different ayah."""
-    skipped = defaultdict(set)
-    for entry in json.loads(Path(path).read_text()):
-        for slug in entry["slugs"]:
-            skipped[slug] |= {parse_key(key) for key in entry["ayahs"]}
-    return skipped
 
 
 def clean_text(value):
@@ -310,14 +302,18 @@ def main():
     for resource in resources:
         print(f"import {resource['id']} {resource['slug']}")
         texts = import_database(resource["db_path"], surah_ayah_counts)
-        for key in known_errors.get(resource["slug"], ()):
-            texts.pop(key, None)
         if not texts:
             print(f"warning: {resource['slug']}: the database has no text, keeping the current files")
             continue
         for move in apply_moves(texts, text_moves.get(resource["slug"], [])):
             print(f"warning: {resource['slug']} {move['from']}: text move no longer matches the source")
+        # After the moves: a move can take text out of one of these ayahs.
+        for key in known_errors.get(resource["slug"], ()):
+            texts.pop(key, None)
         stats[resource["slug"]] = write_tafsir(args.output_root, resource["slug"], texts, surahs)
+
+    # After all imports, so that a copy gets the new text of the other edition.
+    apply_copies(Path(args.output_root), load_moves(args.text_copies))
 
     editions = upsert_editions(existing_editions, resources)
     write_json(Path(args.data_editions), editions)

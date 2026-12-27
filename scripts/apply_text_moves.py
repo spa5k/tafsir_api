@@ -20,7 +20,12 @@ Ayahs of one surah with the same text are one group: removing text from
 
 ``data/text_copies.json`` lists ayahs that take their text from another edition
 of the same book in this repository, because the edition itself has no correct
-text for them.
+text for them. Copies are applied after the moves of all editions, so a copy
+gets the corrected text.
+
+``data/known_source_errors.json`` lists ayahs that stay empty. They are emptied
+after the moves, because a move can take the text of such an ayah to the ayah
+that it belongs to.
 """
 
 import argparse
@@ -30,6 +35,7 @@ from pathlib import Path
 
 DEFAULT_MOVES = "data/text_moves.json"
 DEFAULT_COPIES = "data/text_copies.json"
+DEFAULT_KNOWN_ERRORS = "data/known_source_errors.json"
 
 
 def parse_key(key):
@@ -42,6 +48,15 @@ def load_moves(path=DEFAULT_MOVES):
     for move in json.loads(Path(path).read_text()):
         moves[move["slug"]].append(move)
     return moves
+
+
+def load_known_errors(path=DEFAULT_KNOWN_ERRORS):
+    """Map slug -> ayah keys that must stay empty."""
+    skipped = defaultdict(set)
+    for entry in json.loads(Path(path).read_text()):
+        for slug in entry["slugs"]:
+            skipped[slug] |= {parse_key(key) for key in entry["ayahs"]}
+    return skipped
 
 
 def select(text, move):
@@ -127,11 +142,24 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
 
 
+def write_empty_ayahs(path, surah, removed, after):
+    entries = json.loads(path.read_text()) if path.exists() else []
+    ayahs = {entry["ayah"] for entry in entries} | removed
+    ayahs = sorted(ayah for ayah in ayahs if (surah, ayah) not in after)
+    if ayahs:
+        write_json(path, [{"surah": surah, "ayah": ayah} for ayah in ayahs])
+    elif path.exists():
+        path.unlink()
+
+
 def write_changes(edition_dir, before, after):
-    changed = sorted(key for key in after if after[key] != before.get(key))
+    changed = sorted(key for key in before.keys() | after.keys() if after.get(key) != before.get(key))
     for surah, ayah in changed:
         path = edition_dir / str(surah) / f"{ayah}.json"
-        write_json(path, {"text": after[surah, ayah], "ayah": ayah, "surah": surah})
+        if (surah, ayah) in after:
+            write_json(path, {"text": after[surah, ayah], "ayah": ayah, "surah": surah})
+        else:
+            path.unlink()
     for surah in sorted({surah for surah, _ in changed}):
         path = edition_dir / f"{surah}.json"
         index = json.loads(path.read_text())
@@ -139,14 +167,25 @@ def write_changes(edition_dir, before, after):
             {"text": after[key], "ayah": key[1], "surah": surah} for key in sorted(after) if key[0] == surah
         ]
         write_json(path, {**index, "ayahs": items} if isinstance(index, dict) else items)
+        removed = {ayah for number, ayah in changed if number == surah and (surah, ayah) not in after}
+        write_empty_ayahs(edition_dir / str(surah) / "empty_ayahs.json", surah, removed, after)
+    return changed
 
-        empty_path = edition_dir / str(surah) / "empty_ayahs.json"
-        if empty_path.exists():
-            empty = [item for item in json.loads(empty_path.read_text()) if (surah, item["ayah"]) not in after]
-            if empty:
-                write_json(empty_path, empty)
-            else:
-                empty_path.unlink()
+
+def apply_copies(root, copies, dry_run=False):
+    """Copy text between the generated editions and return {slug: changed ayahs}."""
+    changed = {}
+    for slug, entries in copies.items():
+        before = read_edition(root / slug)
+        after = dict(before)
+        for entry in entries:
+            other = read_edition(root / entry["from_slug"])
+            for key in map(parse_key, entry["ayahs"]):
+                after[key] = other[key]
+        if dry_run:
+            changed[slug] = [key for key in after if after[key] != before.get(key)]
+        else:
+            changed[slug] = write_changes(root / slug, before, after)
     return changed
 
 
@@ -155,25 +194,26 @@ def main():
     parser.add_argument("--tafsir-root", default="tafsir")
     parser.add_argument("--moves", default=DEFAULT_MOVES)
     parser.add_argument("--copies", default=DEFAULT_COPIES)
+    parser.add_argument("--known-errors", default=DEFAULT_KNOWN_ERRORS)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
     root = Path(args.tafsir_root)
-    moves = load_moves(args.moves)
-    copies = load_moves(args.copies)
-    for slug in sorted({*moves, *copies}):
+    known_errors = load_known_errors(args.known_errors)
+    for slug, moves in load_moves(args.moves).items():
         before = read_edition(root / slug)
         after = dict(before)
-        skipped = apply_moves(after, moves.get(slug, []))
-        for copy in copies.get(slug, []):
-            other = read_edition(root / copy["from_slug"])
-            for key in map(parse_key, copy["ayahs"]):
-                after[key] = other[key]
+        skipped = apply_moves(after, moves)
+        for key in known_errors.get(slug, ()):
+            after.pop(key, None)
         if args.dry_run:
-            changed = [key for key in after if after[key] != before.get(key)]
+            changed = [key for key in before.keys() | after.keys() if after.get(key) != before.get(key)]
         else:
             changed = write_changes(root / slug, before, after)
-        print(f"{slug}: {len(skipped)} moves skipped, {len(changed)} ayahs changed")
+        print(f"{slug}: {len(skipped)} of {len(moves)} moves skipped, {len(changed)} ayahs changed")
+
+    for slug, changed in apply_copies(root, load_moves(args.copies), args.dry_run).items():
+        print(f"{slug}: {len(changed)} ayahs changed by copies")
 
 
 if __name__ == "__main__":
