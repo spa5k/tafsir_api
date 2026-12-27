@@ -30,6 +30,7 @@ Tafsir API is a free collection of Quran tafsirs as static JSON files. Use it in
 - [Editions](#editions)
 - [Projects using this API](#projects-using-this-api)
 - [Known data issues](#known-data-issues)
+- [Text licenses](#text-licenses)
 - [Contributing](#contributing)
 
 ## Features
@@ -199,7 +200,7 @@ To get these fixes, change the version in your URLs to the current version. See 
 | 57 | Waseet | 26 | arabic | Tafsir Al Wasit | ar-tafsir-al-wasit | https://qul.tarteel.ai/resources/tafsir/26 |
 | 58 | Mufti Muhammad Shafi | 34 | english | Maarif-ul-Quran | en-tafsir-maarif-ul-quran | https://qul.tarteel.ai/resources/tafsir/34 |
 | 59 | المیسر | 38 | arabic | Tafsir Muyassar | ar-tafsir-muyassar | https://qul.tarteel.ai/resources/tafsir/38 |
-| 60 | Tafsir Jalalayn | 41 | indonesian | Tafsir Jalalayn | in-tafsir-jalalayn | https://qul.tarteel.ai/resources/tafsir/41 |
+| 60 | Tafsir Jalalayn | 41 | indonesian | Tafsir Jalalayn | in-tafsir-jalalayn | https://tanzil.net/trans/ |
 | 61 | Bayaan Foundation | 32 | bengali | Tafsir Ahsanul Bayaan | bn-tafsir-ahsanul-bayaan | https://qul.tarteel.ai/resources/tafsir/32 |
 | 62 | Tafsir Fathul Majid | 39 | bengali | Tafsir Fathul Majid | tafisr-fathul-majid-bn | https://qul.tarteel.ai/resources/tafsir/39 |
 | 63 | King Fahd Quran Printing Complex | 33 | bengali | Tafsir Abu Bakr Zakaria | bn-tafsir-abu-bakr-zakaria | https://qul.tarteel.ai/resources/tafsir/33 |
@@ -310,7 +311,6 @@ Some upstream sources attach commentary to the wrong ayah. We do not write or re
 | `serbian-mokhtasar` | 42:3 | The source has only one letter. | [#66](https://github.com/spa5k/tafsir_api/issues/66) |
 | `ar-tafsir-al-baghawi` | 64:3 | The source has only the end of the commentary on 64:2. | [#66](https://github.com/spa5k/tafsir_api/issues/66) |
 | `tafsir-ibn-uthaymeen` | 31:7–10 | The source has only a footnote number. | [#66](https://github.com/spa5k/tafsir_api/issues/66) |
-| `in-tafsir-jalalayn` | All | The QUL export had no text, and QUL does not list this edition any more. | [#65](https://github.com/spa5k/tafsir_api/issues/65) |
 
 Two slugs do not match their content. We keep them so that existing URLs continue to work:
 
@@ -318,6 +318,15 @@ Two slugs do not match their content. We keep them so that existing URLs continu
 - `ar-tafseer-tanwir-al-miqbas` is al-Tahrir wa al-Tanwir by Ibn Ashur, not Tanwir al-Miqbas.
 
 If you find a problem in the data, please [open an issue](https://github.com/spa5k/tafsir_api/issues). Include the edition slug and the ayah.
+
+## Text licenses
+
+Some texts have their own terms. The MIT license of this repository does not replace these terms.
+
+| Edition | Terms |
+| ------- | ----- |
+| `in-tafsir-jalalayn` | **Non-commercial use only.** The text is from [Tanzil](https://tanzil.net/trans/). For other uses, get permission from the translator or the publisher. |
+| `ar-tafsir-al-jami-al-wajiz` | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). Do not change the wording. |
 
 ## Contributing
 
@@ -330,7 +339,8 @@ Most editions are generated from [QUL](https://qul.tarteel.ai/resources) SQLite 
 1. `scripts/import_qul_sqlite.py` regenerates `tafsir/**` and `data/editions.json` from the downloaded databases.
 2. `scripts/import_jami_wajiz.py` imports [Al-Jami' Al-Wajiz](https://github.com/yamanamr/quran-tafsir-jami-wajiz) (Dr. Ayman Fathih Al-Amer) from its JSON export. Clone the source into `tmp/jami-wajiz` first. The tafsir is licensed [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/): the wording is redistributed unchanged.
 3. `scripts/import_altafsir.py` imports English tafsirs from [altafsir.com](https://www.altafsir.com/) (for example Asbab Al-Nuzul by Al-Wahidi, id 86). It checks the title and copyright footer of every page, so text from another tafsir cannot get in.
-4. `scripts/check_tafsir_data.py` validates the generated tree (indexes match the per-ayah files, no empty or placeholder text, no stale `empty_ayahs` entries, and the ayahs in `data/known_source_errors.json` stay empty).
+4. `scripts/import_tanzil.py` imports translated tafsirs from [Tanzil](https://tanzil.net/trans/) (for example the Indonesian Al-Jalalayn, `id.jalalayn`). It checks that the file names the requested translation and has a text for every ayah. See [Text licenses](#text-licenses).
+5. `scripts/check_tafsir_data.py` validates the generated tree (indexes match the per-ayah files, no empty or placeholder text, no stale `empty_ayahs` entries, and the ayahs in `data/known_source_errors.json` stay empty).
 
 `data/text_moves.json` lists text that the source files under the wrong ayah. The QUL importer applies these moves, and `scripts/apply_text_moves.py` applies them to the existing tree. Both also apply `data/text_copies.json`, so a new import does not bring the errors back.
 
