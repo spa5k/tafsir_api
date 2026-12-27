@@ -6,7 +6,7 @@ Checks performed for every edition:
 * each ``<surah>.json`` index matches the per-ayah files (allowing the legacy
   ``{ "ayahs": [...] }`` wrapper and unsorted legacy indexes)
 * an ayah never has both a per-ayah file and an ``empty_ayahs.json`` entry
-* per-ayah files never contain empty text
+* per-ayah files never contain empty text or only a placeholder such as ``×``
 * ayahs listed in ``data/known_source_errors.json`` stay empty
 
 Coverage gaps (ayahs without text and without an ``empty_ayahs.json`` entry)
@@ -54,6 +54,8 @@ def read_ayah_items(surah_dir):
         text = data.get("text")
         if not text or not text.strip():
             raise ValueError(f"{path} has empty text")
+        if sum(character.isalpha() for character in text) < 2:
+            raise ValueError(f"{path} has only a placeholder: {text!r}")
         items.append({"text": text, "ayah": int(path.stem), "surah": int(surah_dir.name)})
     return sorted(items, key=lambda item: item["ayah"])
 
@@ -62,6 +64,7 @@ def check_edition(edition_dir, ayah_counts, errors, warnings):
     slug = edition_dir.name
     covered = set()
     checkable = set()
+    has_text = False
 
     for surah_dir in sorted((p for p in edition_dir.iterdir() if p.is_dir() and p.name.isdigit()), key=lambda p: int(p.name)):
         surah = int(surah_dir.name)
@@ -73,6 +76,7 @@ def check_edition(edition_dir, ayah_counts, errors, warnings):
             errors.append(str(error))
             continue
 
+        has_text = has_text or bool(items)
         empty_entries = []
         empty_path = surah_dir / "empty_ayahs.json"
         if empty_path.exists():
@@ -100,6 +104,9 @@ def check_edition(edition_dir, ayah_counts, errors, warnings):
                 errors.append(f"{slug} {surah}: {index_path.name} does not match the per-ayah files")
 
         covered |= {(surah, ayah) for ayah in item_ayahs | empty_ayahs}
+
+    if not has_text:
+        warnings.append(f"{slug}: the edition has no text at all")
 
     missing = checkable - covered
     if missing:

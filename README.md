@@ -30,6 +30,7 @@ Tafsir API is a free collection of Quran tafsirs as static JSON files. Use it in
 - [Editions](#editions)
 - [Projects using this API](#projects-using-this-api)
 - [Known data issues](#known-data-issues)
+- [Text licenses](#text-licenses)
 - [Contributing](#contributing)
 
 ## Features
@@ -45,13 +46,13 @@ Tafsir API is a free collection of Quran tafsirs as static JSON files. Use it in
 Get the list of editions:
 
 ```text
-https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/editions.json
+https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.3.0/tafsir/editions.json
 ```
 
 Get the tafsir of one ayah (edition `en-al-jalalayn`, surah 1, ayah 1):
 
 ```text
-https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/en-al-jalalayn/1/1.json
+https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.3.0/tafsir/en-al-jalalayn/1/1.json
 ```
 
 URL structure:
@@ -66,26 +67,26 @@ All paths are relative to `{base}/tafsir`.
 
 | Endpoint | Returns | Example |
 | -------- | ------- | ------- |
-| `/editions.json` | All editions | [editions.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/editions.json) |
-| `/{edition}/{surah}.json` | All ayahs of one surah that have text | [en-al-jalalayn/1.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/en-al-jalalayn/1.json) |
-| `/{edition}/{surah}/{ayah}.json` | The tafsir of one ayah | [en-al-jalalayn/1/1.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/en-al-jalalayn/1/1.json) |
-| `/{edition}/{surah}/empty_ayahs.json` | The ayahs of one surah that have no text | [en-al-qushairi-tafsir/2/empty_ayahs.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/en-al-qushairi-tafsir/2/empty_ayahs.json) |
+| `/editions.json` | All editions | [editions.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.3.0/tafsir/editions.json) |
+| `/{edition}/{surah}.json` | All ayahs of one surah that have text | [en-al-jalalayn/1.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.3.0/tafsir/en-al-jalalayn/1.json) |
+| `/{edition}/{surah}/{ayah}.json` | The tafsir of one ayah | [en-al-jalalayn/1/1.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.3.0/tafsir/en-al-jalalayn/1/1.json) |
+| `/{edition}/{surah}/empty_ayahs.json` | The ayahs of one surah that have no text | [en-al-qushairi-tafsir/2/empty_ayahs.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.3.0/tafsir/en-al-qushairi-tafsir/2/empty_ayahs.json) |
 
 An ayah without text has no `{ayah}.json` file, so the request returns 404. Read `empty_ayahs.json` or the surah file to find these ayahs.
 
 ## Versioning
 
-- **Production**: pin an exact release tag, for example `@v1.2.3`.
+- **Production**: pin an exact release tag, for example `@v1.3.0`.
 - **Latest data**: use `@main`.
 - **Exact snapshot**: use a commit hash.
 
-> ⚠️ **jsDelivr caching warning**: jsDelivr caches release tags with `cache-control: immutable` for up to one year. This is good for pinned tags such as `@v1.2.3`. But a moved major tag such as `@v1` can serve **old cached files** after a release. Purge requests do not fully clear it. On jsDelivr, always pin an exact `vX.Y.Z` tag, or use `@main`. The `@v1` alias works on the other CDNs below, because they resolve tags live.
+> ⚠️ **jsDelivr caching warning**: jsDelivr caches release tags with `cache-control: immutable` for up to one year. This is good for pinned tags such as `@v1.3.0`. But a moved major tag such as `@v1` can serve **old cached files** after a release. Purge requests do not fully clear it. On jsDelivr, always pin an exact `vX.Y.Z` tag, or use `@main`. The `@v1` alias works on the other CDNs below, because they resolve tags live.
 
 ## Base URLs
 
 | CDN | Base URL | Notes |
 | --- | -------- | ----- |
-| jsDelivr | `https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir` | Pin an exact tag. Fallback domains: `fastly.jsdelivr.net`, `gcore.jsdelivr.net` |
+| jsDelivr | `https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.3.0/tafsir` | Pin an exact tag. Fallback domains: `fastly.jsdelivr.net`, `gcore.jsdelivr.net` |
 | GitHack | `https://rawcdn.githack.com/spa5k/tafsir_api/main/tafsir` | Dev tier: `raw.githack.com` |
 | Statically | `https://cdn.statically.io/gh/spa5k/tafsir_api/main/tafsir` | |
 | GitHub | `https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir` | |
@@ -121,14 +122,15 @@ Tips:
 
 ## Latest release
 
-**Current version: [`v1.2.3`](https://github.com/spa5k/tafsir_api/releases/tag/v1.2.3)** (2026-11-15)
+**Current version: [`v1.3.0`](https://github.com/spa5k/tafsir_api/releases/tag/v1.3.0)** (2026-12-27)
 
 ```text
-https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/editions.json
+https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.3.0/tafsir/editions.json
 ```
 
 | Version | Date | Changes |
 | ------- | ---- | ------- |
+| [v1.3.0](https://github.com/spa5k/tafsir_api/releases/tag/v1.3.0) | 2026-12-27 | Corrected 668 ayahs in 12 editions that had misplaced, cut or placeholder text, for example At-Tabari, Al-Baghawi, Ibn Kathir and al-Tahrir wa al-Tanwir. Added the text of the Indonesian Tafsir Jalalayn (non-commercial use only). See [Text licenses](#text-licenses). |
 | [v1.2.3](https://github.com/spa5k/tafsir_api/releases/tag/v1.2.3) | 2026-11-15 | Fixed Tahrir wa al-Tanwir 24:9 tashkeel. Bayan-ul-Quran: 43 surah-start ayahs that showed the previous surah's commentary are now empty. English Mukhtasar: 5 ayahs are now empty. Asbab al-Nuzul by al-Wahidi imported again from the source. See [Known data issues](#known-data-issues). |
 | [v1.2.2](https://github.com/spa5k/tafsir_api/releases/tag/v1.2.2) | 2026-09-30 | French Mukhtasar QUL update: fixed 79:21 and 10:3. |
 | [v1.2.1](https://github.com/spa5k/tafsir_api/releases/tag/v1.2.1) | 2026-09-25 | Added Tafsir Al-Jami' Al-Wajiz (Arabic). Synced QUL exports, with English Ibn Kathir fixes. |
@@ -141,7 +143,7 @@ To get these fixes, change the version in your URLs to the current version. See 
 | #  | Author Name | ID  | Language Name | Name | Slug | Source |
 | -- | ----------- | --- | ------------- | ---- | ---- | ------ |
 | 1 | AbdulRahman Bin Hasan Al-Alshaikh | 381 | bengali | Tafsir Fathul Majid | bn-tafisr-fathul-majid | https://quran.com/ |
-| 2 | Tanweer | 92 | arabic | Tafseer Tanwir al-Miqbas | ar-tafseer-tanwir-al-miqbas | https://quran.com/ |
+| 2 | Muhammad al-Tahir Ibn Ashur | 92 | arabic | Tafsir al-Tahrir wa al-Tanwir (quran.com) | ar-tafseer-tanwir-al-miqbas | https://quran.com/ |
 | 3 | Sayyid Ibrahim Qutb | 157 | urdu | Fi Zilal al-Quran | ur-tafsir-fe-zalul-quran-syed-qatab | https://quran.com/ |
 | 4 | Hafiz Ibn Kathir | 160 | urdu | Tafsir Ibn Kathir | ur-tafseer-ibn-e-kaseer | https://quran.com/ |
 | 5 | Dr. Israr Ahmad | 159 | urdu | Tafsir Bayan ul Quran | ur-tafsir-bayan-ul-quran | https://quran.com/ |
@@ -199,7 +201,7 @@ To get these fixes, change the version in your URLs to the current version. See 
 | 57 | Waseet | 26 | arabic | Tafsir Al Wasit | ar-tafsir-al-wasit | https://qul.tarteel.ai/resources/tafsir/26 |
 | 58 | Mufti Muhammad Shafi | 34 | english | Maarif-ul-Quran | en-tafsir-maarif-ul-quran | https://qul.tarteel.ai/resources/tafsir/34 |
 | 59 | المیسر | 38 | arabic | Tafsir Muyassar | ar-tafsir-muyassar | https://qul.tarteel.ai/resources/tafsir/38 |
-| 60 | Tafsir Jalalayn | 41 | indonesian | Tafsir Jalalayn | in-tafsir-jalalayn | https://qul.tarteel.ai/resources/tafsir/41 |
+| 60 | Tafsir Jalalayn | 41 | indonesian | Tafsir Jalalayn | in-tafsir-jalalayn | https://tanzil.net/trans/ |
 | 61 | Bayaan Foundation | 32 | bengali | Tafsir Ahsanul Bayaan | bn-tafsir-ahsanul-bayaan | https://qul.tarteel.ai/resources/tafsir/32 |
 | 62 | Tafsir Fathul Majid | 39 | bengali | Tafsir Fathul Majid | tafisr-fathul-majid-bn | https://qul.tarteel.ai/resources/tafsir/39 |
 | 63 | King Fahd Quran Printing Complex | 33 | bengali | Tafsir Abu Bakr Zakaria | bn-tafsir-abu-bakr-zakaria | https://qul.tarteel.ai/resources/tafsir/33 |
@@ -301,14 +303,31 @@ These public projects use the Tafsir API data. To add your project, [open an iss
 
 ## Known data issues
 
-Some upstream sources attach commentary to the wrong ayah. We do not write or move tafsir text ourselves. When the correct text is not in the source, we leave the ayah empty and list it in that surah's `empty_ayahs.json` and in [`data/known_source_errors.json`](data/known_source_errors.json). We report each issue upstream.
+Some upstream sources attach commentary to the wrong ayah. We do not write or reword tafsir text ourselves. When the correct text is in the same edition under a nearby ayah, we move it to the right ayah and list the move in [`data/text_moves.json`](data/text_moves.json). When another edition of the same book in this repository has the correct text, we copy it from there and list the ayahs in [`data/text_copies.json`](data/text_copies.json). When the correct text is not in the source, we leave the ayah empty and list it in that surah's `empty_ayahs.json` and in [`data/known_source_errors.json`](data/known_source_errors.json). We report each issue upstream.
 
 | Edition | Ayahs left empty | Problem in the source | Upstream report |
 | ------- | ---------------- | --------------------- | --------------- |
 | `ur-tafsir-bayan-ul-quran`, `tafsir-bayan-ul-quran` | 43 ayahs: 13:1, 20:1, 21:1, 26:1–3, 28:1–2, 29:1, 30:1–2, 32:1–2, 61:1, 71:1–2, 72:1, 74:1, 81:1–3, 82:1–4, 86:1–3, 91:1, 93:1, 95:1–2, 96:1–3, 100:1, 101:1, 105:1, 106:1, 110:1–2, 111:1–2 | Grouped with the last ayah of the previous surah. The text is the commentary on that previous ayah. | [QUL #1055](https://github.com/TarteelAI/quranic-universal-library/issues/1055) |
 | `en-tafsir-al-mukhtasar` | 2:3, 4:98, 14:49, 37:165, 42:49 | Grouped with the next ayah. The text explains only the next ayah. | [QUL #968](https://github.com/TarteelAI/quranic-universal-library/issues/968) |
+| `serbian-mokhtasar` | 42:3 | The source has only one letter. | [#66](https://github.com/spa5k/tafsir_api/issues/66) |
+| `ar-tafsir-al-baghawi` | 64:3 | The source has only the end of the commentary on 64:2. | [#66](https://github.com/spa5k/tafsir_api/issues/66) |
+| `tafsir-ibn-uthaymeen` | 31:7–10 | The source has only a footnote number. | [#66](https://github.com/spa5k/tafsir_api/issues/66) |
+
+Two slugs do not match their content. We keep them so that existing URLs continue to work:
+
+- `fr-tafsir-as-saadi` is in Persian, not French.
+- `ar-tafseer-tanwir-al-miqbas` is al-Tahrir wa al-Tanwir by Ibn Ashur, not Tanwir al-Miqbas.
 
 If you find a problem in the data, please [open an issue](https://github.com/spa5k/tafsir_api/issues). Include the edition slug and the ayah.
+
+## Text licenses
+
+Some texts have their own terms. The MIT license of this repository does not replace these terms.
+
+| Edition | Terms |
+| ------- | ----- |
+| `in-tafsir-jalalayn` | **Non-commercial use only.** The text is from [Tanzil](https://tanzil.net/trans/). For other uses, get permission from the translator or the publisher. |
+| `ar-tafsir-al-jami-al-wajiz` | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). Do not change the wording. |
 
 ## Contributing
 
@@ -321,7 +340,10 @@ Most editions are generated from [QUL](https://qul.tarteel.ai/resources) SQLite 
 1. `scripts/import_qul_sqlite.py` regenerates `tafsir/**` and `data/editions.json` from the downloaded databases.
 2. `scripts/import_jami_wajiz.py` imports [Al-Jami' Al-Wajiz](https://github.com/yamanamr/quran-tafsir-jami-wajiz) (Dr. Ayman Fathih Al-Amer) from its JSON export. Clone the source into `tmp/jami-wajiz` first. The tafsir is licensed [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/): the wording is redistributed unchanged.
 3. `scripts/import_altafsir.py` imports English tafsirs from [altafsir.com](https://www.altafsir.com/) (for example Asbab Al-Nuzul by Al-Wahidi, id 86). It checks the title and copyright footer of every page, so text from another tafsir cannot get in.
-4. `scripts/check_tafsir_data.py` validates the generated tree (indexes match the per-ayah files, no empty text, no stale `empty_ayahs` entries, and the ayahs in `data/known_source_errors.json` stay empty).
+4. `scripts/import_tanzil.py` imports translated tafsirs from [Tanzil](https://tanzil.net/trans/) (for example the Indonesian Al-Jalalayn, `id.jalalayn`). It checks that the file names the requested translation and has a text for every ayah. See [Text licenses](#text-licenses).
+5. `scripts/check_tafsir_data.py` validates the generated tree (indexes match the per-ayah files, no empty or placeholder text, no stale `empty_ayahs` entries, and the ayahs in `data/known_source_errors.json` stay empty).
+
+`data/text_moves.json` lists text that the source files under the wrong ayah. The QUL importer applies these moves, and `scripts/apply_text_moves.py` applies them to the existing tree. Both also apply `data/text_copies.json`, so a new import does not bring the errors back.
 
 `data/known_source_errors.json` lists ayahs where the upstream text belongs to a different ayah. The importers leave these ayahs empty. See [Known data issues](#known-data-issues).
 
