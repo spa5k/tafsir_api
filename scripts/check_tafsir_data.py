@@ -62,6 +62,7 @@ def check_edition(edition_dir, ayah_counts, errors, warnings):
     slug = edition_dir.name
     covered = set()
     checkable = set()
+    has_text = False
 
     for surah_dir in sorted((p for p in edition_dir.iterdir() if p.is_dir() and p.name.isdigit()), key=lambda p: int(p.name)):
         surah = int(surah_dir.name)
@@ -73,6 +74,7 @@ def check_edition(edition_dir, ayah_counts, errors, warnings):
             errors.append(str(error))
             continue
 
+        has_text = has_text or bool(items)
         empty_entries = []
         empty_path = surah_dir / "empty_ayahs.json"
         if empty_path.exists():
@@ -100,6 +102,9 @@ def check_edition(edition_dir, ayah_counts, errors, warnings):
                 errors.append(f"{slug} {surah}: {index_path.name} does not match the per-ayah files")
 
         covered |= {(surah, ayah) for ayah in item_ayahs | empty_ayahs}
+
+    if not has_text:
+        warnings.append(f"{slug}: the edition has no text at all")
 
     missing = checkable - covered
     if missing:

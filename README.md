@@ -141,7 +141,7 @@ To get these fixes, change the version in your URLs to the current version. See 
 | #  | Author Name | ID  | Language Name | Name | Slug | Source |
 | -- | ----------- | --- | ------------- | ---- | ---- | ------ |
 | 1 | AbdulRahman Bin Hasan Al-Alshaikh | 381 | bengali | Tafsir Fathul Majid | bn-tafisr-fathul-majid | https://quran.com/ |
-| 2 | Tanweer | 92 | arabic | Tafseer Tanwir al-Miqbas | ar-tafseer-tanwir-al-miqbas | https://quran.com/ |
+| 2 | Muhammad al-Tahir Ibn Ashur | 92 | arabic | Tafsir al-Tahrir wa al-Tanwir (quran.com) | ar-tafseer-tanwir-al-miqbas | https://quran.com/ |
 | 3 | Sayyid Ibrahim Qutb | 157 | urdu | Fi Zilal al-Quran | ur-tafsir-fe-zalul-quran-syed-qatab | https://quran.com/ |
 | 4 | Hafiz Ibn Kathir | 160 | urdu | Tafsir Ibn Kathir | ur-tafseer-ibn-e-kaseer | https://quran.com/ |
 | 5 | Dr. Israr Ahmad | 159 | urdu | Tafsir Bayan ul Quran | ur-tafsir-bayan-ul-quran | https://quran.com/ |
@@ -307,6 +307,9 @@ Some upstream sources attach commentary to the wrong ayah. We do not write or mo
 | ------- | ---------------- | --------------------- | --------------- |
 | `ur-tafsir-bayan-ul-quran`, `tafsir-bayan-ul-quran` | 43 ayahs: 13:1, 20:1, 21:1, 26:1–3, 28:1–2, 29:1, 30:1–2, 32:1–2, 61:1, 71:1–2, 72:1, 74:1, 81:1–3, 82:1–4, 86:1–3, 91:1, 93:1, 95:1–2, 96:1–3, 100:1, 101:1, 105:1, 106:1, 110:1–2, 111:1–2 | Grouped with the last ayah of the previous surah. The text is the commentary on that previous ayah. | [QUL #1055](https://github.com/TarteelAI/quranic-universal-library/issues/1055) |
 | `en-tafsir-al-mukhtasar` | 2:3, 4:98, 14:49, 37:165, 42:49 | Grouped with the next ayah. The text explains only the next ayah. | [QUL #968](https://github.com/TarteelAI/quranic-universal-library/issues/968) |
+| `ar-tafseer-al-saddi` | 2:52–53, 2:103, 23:38 | The source has only a placeholder character. | [#66](https://github.com/spa5k/tafsir_api/issues/66) |
+| `ur-tafseer-ibn-e-kaseer` | 5:2–3 | The source has only a placeholder character. | [#66](https://github.com/spa5k/tafsir_api/issues/66) |
+| `serbian-mokhtasar` | 42:3 | The source has only one letter. | [#66](https://github.com/spa5k/tafsir_api/issues/66) |
 
 If you find a problem in the data, please [open an issue](https://github.com/spa5k/tafsir_api/issues). Include the edition slug and the ayah.
 

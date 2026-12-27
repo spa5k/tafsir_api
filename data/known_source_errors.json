@@ -15,5 +15,23 @@
     "reason": "The source groups each ayah with the next ayah. The group text explains only the next ayah.",
     "upstream": "https://github.com/TarteelAI/quranic-universal-library/issues/968",
     "ayahs": ["2:3", "4:98", "14:49", "37:165", "42:49"]
+  },
+  {
+    "slugs": ["ar-tafseer-al-saddi"],
+    "reason": "The source has only a placeholder character and no commentary.",
+    "upstream": "https://github.com/spa5k/tafsir_api/issues/66",
+    "ayahs": ["2:52", "2:53", "2:103", "23:38"]
+  },
+  {
+    "slugs": ["ur-tafseer-ibn-e-kaseer"],
+    "reason": "The source has only a placeholder character and no commentary.",
+    "upstream": "https://github.com/spa5k/tafsir_api/issues/66",
+    "ayahs": ["5:2", "5:3"]
+  },
+  {
+    "slugs": ["serbian-mokhtasar"],
+    "reason": "The source has only a placeholder character and no commentary.",
+    "upstream": "https://github.com/spa5k/tafsir_api/issues/66",
+    "ayahs": ["42:3"]
   }
 ]
