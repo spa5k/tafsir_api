@@ -38,7 +38,7 @@ Tafsir API is a free collection of Quran tafsirs as static JSON files. Use it in
 - **Free and fast**: static JSON files on public CDNs.
 - **No rate limits**: use the API as much as you need.
 - **Many languages**: tafsirs in Arabic, English, Urdu, Bengali, Russian and more.
-- **123 tafsirs**: 123 different tafsirs, listed in [Editions](#editions).
+- **155 tafsirs**: 155 different tafsirs, listed in [Editions](#editions).
 - **Used in production**: more than 16 million requests each month on jsDelivr. See [Projects using this API](#projects-using-this-api).
 
 ## Quick start
@@ -265,6 +265,38 @@ To get these fixes, change the version in your URLs to the current version. See 
 | 121 | Tafsir Al-Mawardi | 512 | arabic | Tafsir Al-Mawardi | tafsir-al-mawardi | https://qul.tarteel.ai/resources/tafsir/512 |
 | 122 | Al-Kashshaf Al-Zamakhshari | 510 | arabic | Al-Kashshaf Al-Zamakhshari | al-kashshaf-al-zamakhshari | https://qul.tarteel.ai/resources/tafsir/510 |
 | 123 | Dr. Ayman Fathih Al-Amer | 9001 | arabic | Tafsir Al-Jami' Al-Wajiz | ar-tafsir-al-jami-al-wajiz | https://github.com/yamanamr/quran-tafsir-jami-wajiz |
+| 124 | Yahya ibn Sallam | 9004 | arabic | Tafsir Yahya ibn Sallam | ar-tafsir-yahya-ibn-sallam | https://quranpedia.net/dumps/ |
+| 125 | Abd al-Razzaq al-San'ani | 9006 | arabic | Tafsir Abd al-Razzaq | ar-tafsir-abd-al-razzaq | https://quranpedia.net/dumps/ |
+| 126 | Al-Zajjaj | 9007 | arabic | Ma'ani al-Quran wa I'rabuhu | ar-maani-al-quran-al-zajjaj | https://quranpedia.net/dumps/ |
+| 127 | Ibn al-Mundhir | 9008 | arabic | Tafsir Ibn al-Mundhir | ar-tafsir-ibn-al-mundhir | https://quranpedia.net/dumps/ |
+| 128 | Al-Wahidi | 9009 | arabic | Asbab al-Nuzul | ar-asbab-al-nuzul-al-wahidi | https://quranpedia.net/dumps/ |
+| 129 | Al-Khazin | 9010 | arabic | Lubab al-Ta'wil fi Ma'ani al-Tanzil | ar-tafsir-al-khazin | https://quranpedia.net/dumps/ |
+| 130 | Abu Bakr al-Haddad al-Yamani | 9011 | arabic | Kashf al-Tanzil | ar-tafsir-al-haddad | https://quranpedia.net/dumps/ |
+| 131 | Mujir al-Din al-Ulaymi | 9012 | arabic | Fath al-Rahman fi Tafsir al-Quran | ar-tafsir-al-ulaymi | https://quranpedia.net/dumps/ |
+| 132 | Al-Khatib al-Shirbini | 9013 | arabic | Al-Siraj al-Munir | ar-tafsir-al-shirbini | https://quranpedia.net/dumps/ |
+| 133 | Ismail Haqqi Bursevi | 9016 | arabic | Ruh al-Bayan | ar-tafsir-ruh-al-bayan | https://quranpedia.net/dumps/ |
+| 134 | Ahmad al-Sawi | 9017 | arabic | Hashiyat al-Sawi ala Tafsir al-Jalalayn | ar-tafsir-al-sawi | https://quranpedia.net/dumps/ |
+| 135 | Abu Hayyan al-Andalusi | 9018 | arabic | Al-Nahr al-Madd min al-Bahr al-Muhit | ar-al-nahr-al-madd | https://quranpedia.net/dumps/ |
+| 136 | Nur al-Din al-Kazaruni | 9019 | arabic | Al-Sirat al-Mustaqim fi Tibyan al-Quran al-Karim | ar-tafsir-al-kazaruni | https://quranpedia.net/dumps/ |
+| 137 | Muhammad Nawawi al-Jawi | 9020 | arabic | Marah Labid li-Kashf Ma'na al-Quran al-Majid | ar-tafsir-marah-labid | https://quranpedia.net/dumps/ |
+| 138 | Al-Raghib al-Isfahani | 9022 | arabic | Tafsir al-Raghib al-Isfahani | ar-tafsir-al-raghib-al-isfahani | https://quranpedia.net/dumps/ |
+| 139 | Ahmad al-Kurani | 9023 | arabic | Ghayat al-Amani fi Tafsir al-Kalam al-Rabbani | ar-tafsir-al-kurani | https://quranpedia.net/dumps/ |
+| 140 | Ibn Arafa | 9024 | arabic | Tafsir Ibn Arafa | ar-tafsir-ibn-arafa | https://quranpedia.net/dumps/ |
+| 141 | Izz al-Din ibn Abd al-Salam | 9025 | arabic | Tafsir al-Izz ibn Abd al-Salam | ar-tafsir-ibn-abd-al-salam | https://quranpedia.net/dumps/ |
+| 142 | Mujahid ibn Jabr | 9026 | arabic | Tafsir Mujahid | ar-tafsir-mujahid | https://quranpedia.net/dumps/ |
+| 143 | Sufyan al-Thawri | 9027 | arabic | Tafsir Sufyan al-Thawri | ar-tafsir-sufyan-al-thawri | https://quranpedia.net/dumps/ |
+| 144 | Al-Nasa'i | 9028 | arabic | Tafsir al-Nasa'i | ar-tafsir-al-nasai | https://quranpedia.net/dumps/ |
+| 145 | Mahmud ibn Abi al-Hasan al-Naysaburi | 9029 | arabic | Ijaz al-Bayan an Ma'ani al-Quran | ar-ijaz-al-bayan | https://quranpedia.net/dumps/ |
+| 146 | Ibn Qutayba | 9030 | arabic | Gharib al-Quran | ar-gharib-al-quran-ibn-qutayba | https://quranpedia.net/dumps/ |
+| 147 | Abu Bakr al-Sijistani | 9034 | arabic | Nuzhat al-Qulub fi Gharib al-Quran | ar-nuzhat-al-qulub | https://quranpedia.net/dumps/ |
+| 148 | Ibn al-Jawzi | 9035 | arabic | Tadhkirat al-Arib fi Tafsir al-Gharib | ar-tadhkirat-al-arib | https://quranpedia.net/dumps/ |
+| 149 | Ibn al-Ha'im | 9036 | arabic | Al-Tibyan fi Tafsir Gharib al-Quran | ar-gharib-al-quran-ibn-al-haim | https://quranpedia.net/dumps/ |
+| 150 | Al-Kiya al-Harrasi | 9038 | arabic | Ahkam al-Quran | ar-ahkam-al-quran-al-kiya-al-harrasi | https://quranpedia.net/dumps/ |
+| 151 | Ibn al-Arabi | 9039 | arabic | Ahkam al-Quran | ar-ahkam-al-quran-ibn-al-arabi | https://quranpedia.net/dumps/ |
+| 152 | Ibn al-Faras | 9040 | arabic | Ahkam al-Quran | ar-ahkam-al-quran-ibn-al-faras | https://quranpedia.net/dumps/ |
+| 153 | Zakariyya al-Ansari | 9041 | arabic | Fath al-Rahman bi-Kashf ma Yaltabis fi al-Quran | ar-fath-al-rahman-al-ansari | https://quranpedia.net/dumps/ |
+| 154 | Abu Jafar al-Nahhas | 9043 | arabic | I'rab al-Quran | ar-irab-al-quran-al-nahhas | https://quranpedia.net/dumps/ |
+| 155 | Abu al-Baqa al-Ukbari | 9044 | arabic | Al-Tibyan fi I'rab al-Quran | ar-irab-al-quran-al-ukbari | https://quranpedia.net/dumps/ |
 
 ## Projects using this API
 
@@ -318,6 +350,35 @@ Two slugs do not match their content. We keep them so that existing URLs continu
 - `fr-tafsir-as-saadi` is in Persian, not French.
 - `ar-tafseer-tanwir-al-miqbas` is al-Tahrir wa al-Tanwir by Ibn Ashur, not Tanwir al-Miqbas.
 
+Some books do not comment on every ayah, so many ayahs are empty in these editions. The explanation of an empty ayah can be in the text of a nearby ayah:
+
+| Edition | Ayahs with text | Reason |
+| ------- | --------------- | ------ |
+| `ar-irab-al-quran-al-nahhas` | 5090 | Grammar of selected ayahs. |
+| `ar-al-nahr-al-madd` | 4760 | Many ayahs are not quoted one by one. |
+| `ar-maani-al-quran-al-zajjaj` | 4474 | Explains only selected ayahs. |
+| `ar-irab-al-quran-al-ukbari` | 3930 | Grammar of selected ayahs. |
+| `ar-tafsir-ibn-abd-al-salam` | 3901 | Explains only selected ayahs. |
+| `ar-tadhkirat-al-arib` | 3359 | Explains rare words only. |
+| `ar-tafsir-ibn-arafa` | 2958 | Explains only selected ayahs. |
+| `ar-ijaz-al-bayan` | 2472 | Explains only selected ayahs. |
+| `ar-gharib-al-quran-ibn-qutayba` | 2295 | Explains rare words only. |
+| `ar-tafsir-abd-al-razzaq` | 2097 | Has reports only for some ayahs. |
+| `ar-gharib-al-quran-ibn-al-haim` | 1925 | Explains rare words only. |
+| `ar-nuzhat-al-qulub` | 1885 | Explains rare words only. |
+| `ar-tafsir-yahya-ibn-sallam` | 1880 | Only a part of the book is preserved. The source has surahs 16 to 21 and 23 to 37. |
+| `ar-tafsir-mujahid` | 1577 | Has reports only for some ayahs. |
+| `ar-tafsir-al-kurani` | 1449 | The source has only surahs 53 to 114. |
+| `ar-fath-al-rahman-al-ansari` | 1110 | Answers questions about selected ayahs. |
+| `ar-ahkam-al-quran-ibn-al-arabi` | 891 | Covers only ayahs with legal rulings. |
+| `ar-tafsir-al-raghib-al-isfahani` | 759 | The source has only surahs 1 to 5. |
+| `ar-ahkam-al-quran-ibn-al-faras` | 705 | Covers only ayahs with legal rulings. |
+| `ar-tafsir-sufyan-al-thawri` | 634 | Has reports only for some ayahs. It ends in surah 52. |
+| `ar-tafsir-al-nasai` | 590 | Has hadiths only for some ayahs. |
+| `ar-asbab-al-nuzul-al-wahidi` | 564 | Has only ayahs with a report about the occasion of revelation. |
+| `ar-ahkam-al-quran-al-kiya-al-harrasi` | 538 | Covers only ayahs with legal rulings. |
+| `ar-tafsir-ibn-al-mundhir` | 288 | Only a part of the book is preserved. The source has surahs 2 to 4. |
+
 If you find a problem in the data, please [open an issue](https://github.com/spa5k/tafsir_api/issues). Include the edition slug and the ayah.
 
 ## Text licenses
@@ -327,6 +388,7 @@ Some texts have their own terms. The MIT license of this repository does not rep
 | Edition | Terms |
 | ------- | ----- |
 | `in-tafsir-jalalayn` | **Non-commercial use only.** The text is from [Tanzil](https://tanzil.net/trans/). For other uses, get permission from the translator or the publisher. |
+| The 32 editions with the source `https://quranpedia.net/dumps/` | Classical works from [Quranpedia.net](https://quranpedia.net), dump version 2026-12-25. If you republish them as a dataset, credit Quranpedia.net with a link and state the dump version. See the [terms](https://quranpedia.net/dumps/LICENSE.md). |
 | `ar-tafsir-al-jami-al-wajiz` | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). Do not change the wording. |
 
 ## Contributing
@@ -341,7 +403,8 @@ Most editions are generated from [QUL](https://qul.tarteel.ai/resources) SQLite 
 2. `scripts/import_jami_wajiz.py` imports [Al-Jami' Al-Wajiz](https://github.com/yamanamr/quran-tafsir-jami-wajiz) (Dr. Ayman Fathih Al-Amer) from its JSON export. Clone the source into `tmp/jami-wajiz` first. The tafsir is licensed [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/): the wording is redistributed unchanged.
 3. `scripts/import_altafsir.py` imports English tafsirs from [altafsir.com](https://www.altafsir.com/) (for example Asbab Al-Nuzul by Al-Wahidi, id 86). It checks the title and copyright footer of every page, so text from another tafsir cannot get in.
 4. `scripts/import_tanzil.py` imports translated tafsirs from [Tanzil](https://tanzil.net/trans/) (for example the Indonesian Al-Jalalayn, `id.jalalayn`). It checks that the file names the requested translation and has a text for every ayah. See [Text licenses](#text-licenses).
-5. `scripts/check_tafsir_data.py` validates the generated tree (indexes match the per-ayah files, no empty or placeholder text, no stale `empty_ayahs` entries, and the ayahs in `data/known_source_errors.json` stay empty).
+5. `scripts/import_quranpedia.py` imports classical Arabic tafsirs from the [Quranpedia data dumps](https://quranpedia.net/dumps). It checks the checksum of every file and refuses books that Quranpedia removed for copyright reasons. The wording is not changed. Footnotes of modern editors are left out. Fifteen of the books come as printed pages or passages, not as ayahs. The script splits them at the headings of the book, or where `scripts/ayah_alignment.py` finds the words of the next ayah quoted in the text. It only cuts the text, and an ayah that the book does not quote stays empty. Without printed ayah headings a cut can be some sentences early or late.
+6. `scripts/check_tafsir_data.py` validates the generated tree (indexes match the per-ayah files, no empty or placeholder text, no stale `empty_ayahs` entries, and the ayahs in `data/known_source_errors.json` stay empty).
 
 `data/text_moves.json` lists text that the source files under the wrong ayah. The QUL importer applies these moves, and `scripts/apply_text_moves.py` applies them to the existing tree. Both also apply `data/text_copies.json`, so a new import does not bring the errors back.
 

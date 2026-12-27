@@ -982,5 +982,261 @@
     "name": "Tafsir Al-Jami' Al-Wajiz",
     "slug": "ar-tafsir-al-jami-al-wajiz",
     "source": "https://github.com/yamanamr/quran-tafsir-jami-wajiz"
+  },
+  {
+    "author_name": "Yahya ibn Sallam",
+    "id": 9004,
+    "language_name": "arabic",
+    "name": "Tafsir Yahya ibn Sallam",
+    "slug": "ar-tafsir-yahya-ibn-sallam",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Abd al-Razzaq al-San'ani",
+    "id": 9006,
+    "language_name": "arabic",
+    "name": "Tafsir Abd al-Razzaq",
+    "slug": "ar-tafsir-abd-al-razzaq",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Al-Zajjaj",
+    "id": 9007,
+    "language_name": "arabic",
+    "name": "Ma'ani al-Quran wa I'rabuhu",
+    "slug": "ar-maani-al-quran-al-zajjaj",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Ibn al-Mundhir",
+    "id": 9008,
+    "language_name": "arabic",
+    "name": "Tafsir Ibn al-Mundhir",
+    "slug": "ar-tafsir-ibn-al-mundhir",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Al-Wahidi",
+    "id": 9009,
+    "language_name": "arabic",
+    "name": "Asbab al-Nuzul",
+    "slug": "ar-asbab-al-nuzul-al-wahidi",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Al-Khazin",
+    "id": 9010,
+    "language_name": "arabic",
+    "name": "Lubab al-Ta'wil fi Ma'ani al-Tanzil",
+    "slug": "ar-tafsir-al-khazin",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Abu Bakr al-Haddad al-Yamani",
+    "id": 9011,
+    "language_name": "arabic",
+    "name": "Kashf al-Tanzil",
+    "slug": "ar-tafsir-al-haddad",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Mujir al-Din al-Ulaymi",
+    "id": 9012,
+    "language_name": "arabic",
+    "name": "Fath al-Rahman fi Tafsir al-Quran",
+    "slug": "ar-tafsir-al-ulaymi",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Al-Khatib al-Shirbini",
+    "id": 9013,
+    "language_name": "arabic",
+    "name": "Al-Siraj al-Munir",
+    "slug": "ar-tafsir-al-shirbini",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Ismail Haqqi Bursevi",
+    "id": 9016,
+    "language_name": "arabic",
+    "name": "Ruh al-Bayan",
+    "slug": "ar-tafsir-ruh-al-bayan",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Ahmad al-Sawi",
+    "id": 9017,
+    "language_name": "arabic",
+    "name": "Hashiyat al-Sawi ala Tafsir al-Jalalayn",
+    "slug": "ar-tafsir-al-sawi",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Abu Hayyan al-Andalusi",
+    "id": 9018,
+    "language_name": "arabic",
+    "name": "Al-Nahr al-Madd min al-Bahr al-Muhit",
+    "slug": "ar-al-nahr-al-madd",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Nur al-Din al-Kazaruni",
+    "id": 9019,
+    "language_name": "arabic",
+    "name": "Al-Sirat al-Mustaqim fi Tibyan al-Quran al-Karim",
+    "slug": "ar-tafsir-al-kazaruni",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Muhammad Nawawi al-Jawi",
+    "id": 9020,
+    "language_name": "arabic",
+    "name": "Marah Labid li-Kashf Ma'na al-Quran al-Majid",
+    "slug": "ar-tafsir-marah-labid",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Al-Raghib al-Isfahani",
+    "id": 9022,
+    "language_name": "arabic",
+    "name": "Tafsir al-Raghib al-Isfahani",
+    "slug": "ar-tafsir-al-raghib-al-isfahani",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Ahmad al-Kurani",
+    "id": 9023,
+    "language_name": "arabic",
+    "name": "Ghayat al-Amani fi Tafsir al-Kalam al-Rabbani",
+    "slug": "ar-tafsir-al-kurani",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Ibn Arafa",
+    "id": 9024,
+    "language_name": "arabic",
+    "name": "Tafsir Ibn Arafa",
+    "slug": "ar-tafsir-ibn-arafa",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Izz al-Din ibn Abd al-Salam",
+    "id": 9025,
+    "language_name": "arabic",
+    "name": "Tafsir al-Izz ibn Abd al-Salam",
+    "slug": "ar-tafsir-ibn-abd-al-salam",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Mujahid ibn Jabr",
+    "id": 9026,
+    "language_name": "arabic",
+    "name": "Tafsir Mujahid",
+    "slug": "ar-tafsir-mujahid",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Sufyan al-Thawri",
+    "id": 9027,
+    "language_name": "arabic",
+    "name": "Tafsir Sufyan al-Thawri",
+    "slug": "ar-tafsir-sufyan-al-thawri",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Al-Nasa'i",
+    "id": 9028,
+    "language_name": "arabic",
+    "name": "Tafsir al-Nasa'i",
+    "slug": "ar-tafsir-al-nasai",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Mahmud ibn Abi al-Hasan al-Naysaburi",
+    "id": 9029,
+    "language_name": "arabic",
+    "name": "Ijaz al-Bayan an Ma'ani al-Quran",
+    "slug": "ar-ijaz-al-bayan",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Ibn Qutayba",
+    "id": 9030,
+    "language_name": "arabic",
+    "name": "Gharib al-Quran",
+    "slug": "ar-gharib-al-quran-ibn-qutayba",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Abu Bakr al-Sijistani",
+    "id": 9034,
+    "language_name": "arabic",
+    "name": "Nuzhat al-Qulub fi Gharib al-Quran",
+    "slug": "ar-nuzhat-al-qulub",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Ibn al-Jawzi",
+    "id": 9035,
+    "language_name": "arabic",
+    "name": "Tadhkirat al-Arib fi Tafsir al-Gharib",
+    "slug": "ar-tadhkirat-al-arib",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Ibn al-Ha'im",
+    "id": 9036,
+    "language_name": "arabic",
+    "name": "Al-Tibyan fi Tafsir Gharib al-Quran",
+    "slug": "ar-gharib-al-quran-ibn-al-haim",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Al-Kiya al-Harrasi",
+    "id": 9038,
+    "language_name": "arabic",
+    "name": "Ahkam al-Quran",
+    "slug": "ar-ahkam-al-quran-al-kiya-al-harrasi",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Ibn al-Arabi",
+    "id": 9039,
+    "language_name": "arabic",
+    "name": "Ahkam al-Quran",
+    "slug": "ar-ahkam-al-quran-ibn-al-arabi",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Ibn al-Faras",
+    "id": 9040,
+    "language_name": "arabic",
+    "name": "Ahkam al-Quran",
+    "slug": "ar-ahkam-al-quran-ibn-al-faras",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Zakariyya al-Ansari",
+    "id": 9041,
+    "language_name": "arabic",
+    "name": "Fath al-Rahman bi-Kashf ma Yaltabis fi al-Quran",
+    "slug": "ar-fath-al-rahman-al-ansari",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Abu Jafar al-Nahhas",
+    "id": 9043,
+    "language_name": "arabic",
+    "name": "I'rab al-Quran",
+    "slug": "ar-irab-al-quran-al-nahhas",
+    "source": "https://quranpedia.net/dumps/"
+  },
+  {
+    "author_name": "Abu al-Baqa al-Ukbari",
+    "id": 9044,
+    "language_name": "arabic",
+    "name": "Al-Tibyan fi I'rab al-Quran",
+    "slug": "ar-irab-al-quran-al-ukbari",
+    "source": "https://quranpedia.net/dumps/"
   }
 ]
