@@ -301,7 +301,7 @@ These public projects use the Tafsir API data. To add your project, [open an iss
 
 ## Known data issues
 
-Some upstream sources attach commentary to the wrong ayah. We do not write or move tafsir text ourselves. When the correct text is not in the source, we leave the ayah empty and list it in that surah's `empty_ayahs.json` and in [`data/known_source_errors.json`](data/known_source_errors.json). We report each issue upstream.
+Some upstream sources attach commentary to the wrong ayah. We do not write or reword tafsir text ourselves. When the correct text is in the same edition under a nearby ayah, we move it to the right ayah and list the move in [`data/text_moves.json`](data/text_moves.json). When the correct text is not in the source, we leave the ayah empty and list it in that surah's `empty_ayahs.json` and in [`data/known_source_errors.json`](data/known_source_errors.json). We report each issue upstream.
 
 | Edition | Ayahs left empty | Problem in the source | Upstream report |
 | ------- | ---------------- | --------------------- | --------------- |
@@ -325,6 +325,8 @@ Most editions are generated from [QUL](https://qul.tarteel.ai/resources) SQLite 
 2. `scripts/import_jami_wajiz.py` imports [Al-Jami' Al-Wajiz](https://github.com/yamanamr/quran-tafsir-jami-wajiz) (Dr. Ayman Fathih Al-Amer) from its JSON export. Clone the source into `tmp/jami-wajiz` first. The tafsir is licensed [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/): the wording is redistributed unchanged.
 3. `scripts/import_altafsir.py` imports English tafsirs from [altafsir.com](https://www.altafsir.com/) (for example Asbab Al-Nuzul by Al-Wahidi, id 86). It checks the title and copyright footer of every page, so text from another tafsir cannot get in.
 4. `scripts/check_tafsir_data.py` validates the generated tree (indexes match the per-ayah files, no empty text, no stale `empty_ayahs` entries, and the ayahs in `data/known_source_errors.json` stay empty).
+
+`data/text_moves.json` lists text that the source files under the wrong ayah. The QUL importer applies these moves, and `scripts/apply_text_moves.py` applies them to the existing tree.
 
 `data/known_source_errors.json` lists ayahs where the upstream text belongs to a different ayah. The importers leave these ayahs empty. See [Known data issues](#known-data-issues).
 

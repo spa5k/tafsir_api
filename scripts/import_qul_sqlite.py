@@ -8,6 +8,8 @@ import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from apply_text_moves import apply_moves, load_moves
+
 
 BLOCK_TAG_RE = re.compile(r"</?(?:p|div|br|li|ul|ol|h[1-6])[^>]*>", re.IGNORECASE)
 TAG_RE = re.compile(r"<[^>]+>")
@@ -25,6 +27,7 @@ def parse_args():
     parser.add_argument("--readme", default="README.md")
     parser.add_argument("--output-root", default="tafsir")
     parser.add_argument("--known-errors", default="data/known_source_errors.json")
+    parser.add_argument("--text-moves", default="data/text_moves.json")
     return parser.parse_args()
 
 
@@ -301,6 +304,7 @@ def main():
     resolve_slugs(resources, existing_editions)
 
     known_errors = load_known_errors(args.known_errors)
+    text_moves = load_moves(args.text_moves)
 
     stats = {}
     for resource in resources:
@@ -308,6 +312,10 @@ def main():
         texts = import_database(resource["db_path"], surah_ayah_counts)
         for key in known_errors.get(resource["slug"], ()):
             texts.pop(key, None)
+        if not texts:
+            raise RuntimeError(f"{resource['slug']}: the database has no text")
+        for move in apply_moves(texts, text_moves.get(resource["slug"], [])):
+            print(f"warning: {resource['slug']} {move['from']}: text move no longer matches the source")
         stats[resource["slug"]] = write_tafsir(args.output_root, resource["slug"], texts, surahs)
 
     editions = upsert_editions(existing_editions, resources)
