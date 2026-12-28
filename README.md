@@ -39,26 +39,26 @@ Tafsir API is a free collection of Quran tafsirs as static JSON files. Use it in
 - **No rate limits**: use the API as much as you need.
 - **Many languages**: tafsirs in Arabic, English, Urdu, Bengali, Russian and more.
 - **155 tafsirs**: 155 different tafsirs, listed in [Editions](#editions).
-- **Used in production**: more than 16 million requests each month on jsDelivr. See [Projects using this API](#projects-using-this-api).
+- **Used in production**: more than 26 million requests each month on jsDelivr. See [Projects using this API](#projects-using-this-api).
 
 ## Quick start
 
 Get the list of editions:
 
 ```text
-https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/editions.json
+https://tafsir.quranapis.com/tafsir/editions.json
 ```
 
 Get the tafsir of one ayah (edition `en-al-jalalayn`, surah 1, ayah 1):
 
 ```text
-https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/en-al-jalalayn/1/1.json
+https://tafsir.quranapis.com/tafsir/en-al-jalalayn/1/1.json
 ```
 
 URL structure:
 
 ```text
-https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@{version}/tafsir/{endpoint}
+https://tafsir.quranapis.com/tafsir/{endpoint}
 ```
 
 ## Endpoints
@@ -67,16 +67,20 @@ All paths are relative to `{base}/tafsir`.
 
 | Endpoint | Returns | Example |
 | -------- | ------- | ------- |
-| `/editions.json` | All editions | [editions.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/editions.json) |
-| `/{edition}/{surah}.json` | All ayahs of one surah that have text | [en-al-jalalayn/1.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/en-al-jalalayn/1.json) |
-| `/{edition}/{surah}/{ayah}.json` | The tafsir of one ayah | [en-al-jalalayn/1/1.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/en-al-jalalayn/1/1.json) |
-| `/{edition}/{surah}/empty_ayahs.json` | The ayahs of one surah that have no text | [en-al-qushairi-tafsir/2/empty_ayahs.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/en-al-qushairi-tafsir/2/empty_ayahs.json) |
+| `/editions.json` | All editions | [editions.json](https://tafsir.quranapis.com/tafsir/editions.json) |
+| `/{edition}/{surah}.json` | All ayahs of one surah that have text | [en-al-jalalayn/1.json](https://tafsir.quranapis.com/tafsir/en-al-jalalayn/1.json) |
+| `/{edition}/{surah}/{ayah}.json` | The tafsir of one ayah | [en-al-jalalayn/1/1.json](https://tafsir.quranapis.com/tafsir/en-al-jalalayn/1/1.json) |
+| `/{edition}/{surah}/empty_ayahs.json` | The ayahs of one surah that have no text | [en-al-qushairi-tafsir/2/empty_ayahs.json](https://tafsir.quranapis.com/tafsir/en-al-qushairi-tafsir/2/empty_ayahs.json) |
 
 An ayah without text has no `{ayah}.json` file, so the request returns 404. Read `empty_ayahs.json` or the surah file to find these ayahs.
 
 ## Versioning
 
-- **Production**: pin an exact release tag, for example `@v1.4.1`.
+`tafsir.quranapis.com` serves only the current data. After an update, it can serve the old files for up to one day.
+
+To pin a version, use jsDelivr:
+
+- **Exact release**: use a release tag, for example `@v1.4.1`.
 - **Latest data**: use `@main`.
 - **Exact snapshot**: use a commit hash.
 
@@ -86,7 +90,8 @@ An ayah without text has no `{ayah}.json` file, so the request returns 404. Read
 
 | CDN | Base URL | Notes |
 | --- | -------- | ----- |
-| jsDelivr | `https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir` | Pin an exact tag. Fallback domains: `fastly.jsdelivr.net`, `gcore.jsdelivr.net` |
+| **Tafsir API** (primary) | `https://tafsir.quranapis.com/tafsir` | Current data only, no version in the URL |
+| jsDelivr (fallback) | `https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir` | Pin an exact tag. Fallback domains: `fastly.jsdelivr.net`, `gcore.jsdelivr.net` |
 | GitHack | `https://rawcdn.githack.com/spa5k/tafsir_api/main/tafsir` | Dev tier: `raw.githack.com` |
 | Statically | `https://cdn.statically.io/gh/spa5k/tafsir_api/main/tafsir` | |
 | GitHub | `https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir` | |
@@ -119,6 +124,23 @@ Tips:
 
 - Set long cache headers, for example `max-age=86400`. Purge or redeploy when you update the data.
 - Keep the folder structure. Clients build URLs as `{base}/tafsir/{edition}/{surah}.json`.
+
+### Publish to Cloudflare R2
+
+`scripts/sync_r2.sh` publishes `tafsir/` and `data/` to an R2 bucket with [rclone](https://rclone.org). It uploads only new and changed files. It also deletes files that are no longer in the repository.
+
+1. Create an R2 bucket and connect a custom domain to it. Do not use the `r2.dev` URL in production, because it is rate-limited.
+2. Create an R2 API token with the **Object Read & Write** permission for this bucket only.
+3. Add a Cache Rule for the domain: **Eligible for cache**, and use the `Cache-Control` header of the origin. Cloudflare does not cache JSON by default.
+4. Add a Response Header Transform Rule for the domain that sets `Access-Control-Allow-Origin` to `*`. Web apps on other domains need this header.
+5. Set the variables and do a dry run. Then run the script again without `--dry-run`.
+
+```bash
+export R2_ACCOUNT_ID=... R2_ACCESS_KEY_ID=... R2_SECRET_ACCESS_KEY=... R2_BUCKET=...
+scripts/sync_r2.sh --dry-run
+```
+
+After an update, the CDN can serve the old files for up to one day. To update sooner, purge the Cloudflare cache.
 
 ## Latest release
 
