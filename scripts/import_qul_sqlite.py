@@ -16,6 +16,12 @@ TAG_RE = re.compile(r"<[^>]+>")
 SPACE_RE = re.compile(r"[ \t\r\f\v]+")
 NEWLINE_RE = re.compile(r"\n{3,}")
 
+# These exports have no line breaks inside a passage: a long run of spaces after
+# the end of a sentence is a paragraph break. The same run in the middle of a
+# sentence is only a wrapped line.
+SPACED_PARAGRAPH_SLUGS = {"ar-tafsir-as-saadi"}
+SPACED_PARAGRAPH_RE = re.compile(r"(?<=[.!؟:]) {16,}")
+
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Import QUL tafsir SQLite databases into static JSON files.")
@@ -32,11 +38,13 @@ def parse_args():
     return parser.parse_args()
 
 
-def clean_text(value):
+def clean_text(value, spaced_paragraphs=False):
     value = value or ""
     value = BLOCK_TAG_RE.sub("\n", value)
     value = TAG_RE.sub("", value)
     value = html.unescape(value)
+    if spaced_paragraphs:
+        value = SPACED_PARAGRAPH_RE.sub("\n", value)
     value = "\n".join(SPACE_RE.sub(" ", line).strip() for line in value.splitlines())
     value = NEWLINE_RE.sub("\n\n", value)
     return value.strip()
@@ -167,7 +175,7 @@ def load_surahs(path):
     return [(item["surah"], item["ayah"]) for item in surahs]
 
 
-def import_database(db_path, surah_ayah_counts):
+def import_database(db_path, surah_ayah_counts, spaced_paragraphs=False):
     con = sqlite3.connect(str(db_path))
     rows = con.execute(
         "select ayah_key, group_ayah_key, from_ayah, to_ayah, ayah_keys, text from tafsir"
@@ -179,7 +187,7 @@ def import_database(db_path, surah_ayah_counts):
     members = []
     for row in rows:
         ayah_key, group_ayah_key, _from_ayah, _to_ayah, _ayah_keys, raw_text = row
-        text = clean_text(raw_text)
+        text = clean_text(raw_text, spaced_paragraphs)
         if not text:
             # QUL exports text-less member rows that point at the row holding
             # the text (``group_ayah_key``); resolve them below instead of
@@ -301,7 +309,9 @@ def main():
     stats = {}
     for resource in resources:
         print(f"import {resource['id']} {resource['slug']}")
-        texts = import_database(resource["db_path"], surah_ayah_counts)
+        texts = import_database(
+            resource["db_path"], surah_ayah_counts, resource["slug"] in SPACED_PARAGRAPH_SLUGS
+        )
         if not texts:
             print(f"warning: {resource['slug']}: the database has no text, keeping the current files")
             continue

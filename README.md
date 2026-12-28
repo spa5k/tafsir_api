@@ -46,13 +46,13 @@ Tafsir API is a free collection of Quran tafsirs as static JSON files. Use it in
 Get the list of editions:
 
 ```text
-https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.0/tafsir/editions.json
+https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/editions.json
 ```
 
 Get the tafsir of one ayah (edition `en-al-jalalayn`, surah 1, ayah 1):
 
 ```text
-https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.0/tafsir/en-al-jalalayn/1/1.json
+https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/en-al-jalalayn/1/1.json
 ```
 
 URL structure:
@@ -67,26 +67,26 @@ All paths are relative to `{base}/tafsir`.
 
 | Endpoint | Returns | Example |
 | -------- | ------- | ------- |
-| `/editions.json` | All editions | [editions.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.0/tafsir/editions.json) |
-| `/{edition}/{surah}.json` | All ayahs of one surah that have text | [en-al-jalalayn/1.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.0/tafsir/en-al-jalalayn/1.json) |
-| `/{edition}/{surah}/{ayah}.json` | The tafsir of one ayah | [en-al-jalalayn/1/1.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.0/tafsir/en-al-jalalayn/1/1.json) |
-| `/{edition}/{surah}/empty_ayahs.json` | The ayahs of one surah that have no text | [en-al-qushairi-tafsir/2/empty_ayahs.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.0/tafsir/en-al-qushairi-tafsir/2/empty_ayahs.json) |
+| `/editions.json` | All editions | [editions.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/editions.json) |
+| `/{edition}/{surah}.json` | All ayahs of one surah that have text | [en-al-jalalayn/1.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/en-al-jalalayn/1.json) |
+| `/{edition}/{surah}/{ayah}.json` | The tafsir of one ayah | [en-al-jalalayn/1/1.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/en-al-jalalayn/1/1.json) |
+| `/{edition}/{surah}/empty_ayahs.json` | The ayahs of one surah that have no text | [en-al-qushairi-tafsir/2/empty_ayahs.json](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/en-al-qushairi-tafsir/2/empty_ayahs.json) |
 
 An ayah without text has no `{ayah}.json` file, so the request returns 404. Read `empty_ayahs.json` or the surah file to find these ayahs.
 
 ## Versioning
 
-- **Production**: pin an exact release tag, for example `@v1.4.0`.
+- **Production**: pin an exact release tag, for example `@v1.4.1`.
 - **Latest data**: use `@main`.
 - **Exact snapshot**: use a commit hash.
 
-> ⚠️ **jsDelivr caching warning**: jsDelivr caches release tags with `cache-control: immutable` for up to one year. This is good for pinned tags such as `@v1.4.0`. But a moved major tag such as `@v1` can serve **old cached files** after a release. Purge requests do not fully clear it. On jsDelivr, always pin an exact `vX.Y.Z` tag, or use `@main`. The `@v1` alias works on the other CDNs below, because they resolve tags live.
+> ⚠️ **jsDelivr caching warning**: jsDelivr caches release tags with `cache-control: immutable` for up to one year. This is good for pinned tags such as `@v1.4.1`. But a moved major tag such as `@v1` can serve **old cached files** after a release. Purge requests do not fully clear it. On jsDelivr, always pin an exact `vX.Y.Z` tag, or use `@main`. The `@v1` alias works on the other CDNs below, because they resolve tags live.
 
 ## Base URLs
 
 | CDN | Base URL | Notes |
 | --- | -------- | ----- |
-| jsDelivr | `https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.0/tafsir` | Pin an exact tag. Fallback domains: `fastly.jsdelivr.net`, `gcore.jsdelivr.net` |
+| jsDelivr | `https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir` | Pin an exact tag. Fallback domains: `fastly.jsdelivr.net`, `gcore.jsdelivr.net` |
 | GitHack | `https://rawcdn.githack.com/spa5k/tafsir_api/main/tafsir` | Dev tier: `raw.githack.com` |
 | Statically | `https://cdn.statically.io/gh/spa5k/tafsir_api/main/tafsir` | |
 | GitHub | `https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir` | |
@@ -122,14 +122,15 @@ Tips:
 
 ## Latest release
 
-**Current version: [`v1.4.0`](https://github.com/spa5k/tafsir_api/releases/tag/v1.4.0)** (2026-12-27)
+**Current version: [`v1.4.1`](https://github.com/spa5k/tafsir_api/releases/tag/v1.4.1)** (2026-12-28)
 
 ```text
-https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.0/tafsir/editions.json
+https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/editions.json
 ```
 
 | Version | Date | Changes |
 | ------- | ---- | ------- |
+| [v1.4.1](https://github.com/spa5k/tafsir_api/releases/tag/v1.4.1) | 2026-12-28 | Arabic Tafsir As-Saadi (`ar-tafsir-as-saadi`) QUL update: corrected 14 ayahs in 2:142–143, 18:34–36, 38:16–20, 38:48–49 and 51:59–60. Removed line breaks in the middle of sentences. |
 | [v1.4.0](https://github.com/spa5k/tafsir_api/releases/tag/v1.4.0) | 2026-12-27 | Added 32 classical Arabic works from [Quranpedia](https://quranpedia.net), for example Al-Khazin, Al-Shirbini, Ruh al-Bayan and Ahkam al-Quran by Ibn al-Arabi. Many of them do not cover every ayah. See [Known data issues](#known-data-issues) and [Text licenses](#text-licenses). |
 | [v1.3.0](https://github.com/spa5k/tafsir_api/releases/tag/v1.3.0) | 2026-12-27 | Corrected 668 ayahs in 12 editions that had misplaced, cut or placeholder text, for example At-Tabari, Al-Baghawi, Ibn Kathir and al-Tahrir wa al-Tanwir. Added the text of the Indonesian Tafsir Jalalayn (non-commercial use only). See [Text licenses](#text-licenses). |
 | [v1.2.3](https://github.com/spa5k/tafsir_api/releases/tag/v1.2.3) | 2026-11-15 | Fixed Tahrir wa al-Tanwir 24:9 tashkeel. Bayan-ul-Quran: 43 surah-start ayahs that showed the previous surah's commentary are now empty. English Mukhtasar: 5 ayahs are now empty. Asbab al-Nuzul by al-Wahidi imported again from the source. See [Known data issues](#known-data-issues). |
