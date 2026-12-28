@@ -44,22 +44,36 @@ Tafsir API is a free collection of Quran tafsirs as static JSON files. Use it in
 
 ## Quick start
 
+The same files are on `tafsir.quranapis.com` and on jsDelivr. Use one as the main address and the other as the fallback.
+
 Get the list of editions:
 
 ```text
+# Tafsir API
 https://tafsir.quranapis.com/tafsir/editions.json
+
+# jsDelivr
+https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/editions.json
 ```
 
 Get the tafsir of one ayah (edition `en-al-jalalayn`, surah 1, ayah 1):
 
 ```text
+# Tafsir API
 https://tafsir.quranapis.com/tafsir/en-al-jalalayn/1/1.json
+
+# jsDelivr
+https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/en-al-jalalayn/1/1.json
 ```
 
 URL structure:
 
 ```text
+# Tafsir API
 https://tafsir.quranapis.com/tafsir/{endpoint}
+
+# jsDelivr
+https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@{version}/tafsir/{endpoint}
 ```
 
 ## Endpoints
@@ -68,10 +82,10 @@ All paths are relative to `{base}/tafsir`.
 
 | Endpoint | Returns | Example |
 | -------- | ------- | ------- |
-| `/editions.json` | All editions | [editions.json](https://tafsir.quranapis.com/tafsir/editions.json) |
-| `/{edition}/{surah}.json` | All ayahs of one surah that have text | [en-al-jalalayn/1.json](https://tafsir.quranapis.com/tafsir/en-al-jalalayn/1.json) |
-| `/{edition}/{surah}/{ayah}.json` | The tafsir of one ayah | [en-al-jalalayn/1/1.json](https://tafsir.quranapis.com/tafsir/en-al-jalalayn/1/1.json) |
-| `/{edition}/{surah}/empty_ayahs.json` | The ayahs of one surah that have no text | [en-al-qushairi-tafsir/2/empty_ayahs.json](https://tafsir.quranapis.com/tafsir/en-al-qushairi-tafsir/2/empty_ayahs.json) |
+| `/editions.json` | All editions | [Tafsir API](https://tafsir.quranapis.com/tafsir/editions.json), [jsDelivr](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/editions.json) |
+| `/{edition}/{surah}.json` | All ayahs of one surah that have text | [Tafsir API](https://tafsir.quranapis.com/tafsir/en-al-jalalayn/1.json), [jsDelivr](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/en-al-jalalayn/1.json) |
+| `/{edition}/{surah}/{ayah}.json` | The tafsir of one ayah | [Tafsir API](https://tafsir.quranapis.com/tafsir/en-al-jalalayn/1/1.json), [jsDelivr](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/en-al-jalalayn/1/1.json) |
+| `/{edition}/{surah}/empty_ayahs.json` | The ayahs of one surah that have no text | [Tafsir API](https://tafsir.quranapis.com/tafsir/en-al-qushairi-tafsir/2/empty_ayahs.json), [jsDelivr](https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/en-al-qushairi-tafsir/2/empty_ayahs.json) |
 
 An ayah without text has no `{ayah}.json` file, so the request returns 404. Read `empty_ayahs.json` or the surah file to find these ayahs.
 
