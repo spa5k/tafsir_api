@@ -23,6 +23,7 @@ Tafsir API is a free collection of Quran tafsirs as static JSON files. Use it in
 - [Features](#features)
 - [Quick start](#quick-start)
 - [Endpoints](#endpoints)
+- [Fair use](#fair-use)
 - [Versioning](#versioning)
 - [Base URLs](#base-urls)
 - [Self-hosting](#self-hosting)
@@ -36,7 +37,7 @@ Tafsir API is a free collection of Quran tafsirs as static JSON files. Use it in
 ## Features
 
 - **Free and fast**: static JSON files on public CDNs.
-- **No rate limits**: use the API as much as you need.
+- **Free for everyone**: no API key and no sign-up. See [Fair use](#fair-use) for the request limit.
 - **Many languages**: tafsirs in Arabic, English, Urdu, Bengali, Russian and more.
 - **155 tafsirs**: 155 different tafsirs, listed in [Editions](#editions).
 - **Used in production**: more than 26 million requests each month on jsDelivr. See [Projects using this API](#projects-using-this-api).
@@ -73,6 +74,14 @@ All paths are relative to `{base}/tafsir`.
 | `/{edition}/{surah}/empty_ayahs.json` | The ayahs of one surah that have no text | [en-al-qushairi-tafsir/2/empty_ayahs.json](https://tafsir.quranapis.com/tafsir/en-al-qushairi-tafsir/2/empty_ayahs.json) |
 
 An ayah without text has no `{ayah}.json` file, so the request returns 404. Read `empty_ayahs.json` or the surah file to find these ayahs.
+
+## Fair use
+
+`tafsir.quranapis.com` accepts up to 300 requests in 10 seconds from one IP address. After that, it returns HTTP 429 for 10 seconds.
+
+- To get many ayahs, request the surah file (`/{edition}/{surah}.json`). It has all ayahs of the surah in one request.
+- Save the files in your app. The text does not change often.
+- To download full editions, clone this repository.
 
 ## Versioning
 
@@ -133,7 +142,8 @@ Tips:
 2. Create an R2 API token with the **Object Read & Write** permission for this bucket only.
 3. Add a Cache Rule for the domain: **Eligible for cache**, and use the `Cache-Control` header of the origin. Cloudflare does not cache JSON by default.
 4. Add a Response Header Transform Rule for the domain that sets `Access-Control-Allow-Origin` to `*`. Web apps on other domains need this header.
-5. Set the variables and do a dry run. Then run the script again without `--dry-run`.
+5. Optional: to prevent abuse, ignore query strings in the cache key, block requests that are not for `.json` files, add a rate limit, and turn on Smart Tiered Cache.
+6. Set the variables and do a dry run. Then run the script again without `--dry-run`.
 
 ```bash
 export R2_ACCOUNT_ID=... R2_ACCESS_KEY_ID=... R2_SECRET_ACCESS_KEY=... R2_BUCKET=...
