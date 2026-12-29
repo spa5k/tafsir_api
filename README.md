@@ -24,6 +24,7 @@ Tafsir API is a free collection of Quran tafsirs as static JSON files. Use it in
 - [Quick start](#quick-start)
 - [Endpoints](#endpoints)
 - [Fair use](#fair-use)
+- [Send the name of your app](#send-the-name-of-your-app)
 - [Versioning](#versioning)
 - [Base URLs](#base-urls)
 - [Self-hosting](#self-hosting)
@@ -37,14 +38,14 @@ Tafsir API is a free collection of Quran tafsirs as static JSON files. Use it in
 ## Features
 
 - **Free and fast**: static JSON files on public CDNs.
-- **Free for everyone**: no API key and no sign-up. See [Fair use](#fair-use) for the request limit.
+- **Free for everyone**: no API key and no sign-up. Only [send the name of your app](#send-the-name-of-your-app). See [Fair use](#fair-use) for the request limit.
 - **Many languages**: tafsirs in Arabic, English, Urdu, Bengali, Russian and more.
 - **155 tafsirs**: 155 different tafsirs, listed in [Editions](#editions).
 - **Used in production**: more than 26 million requests each month on jsDelivr. See [Projects using this API](#projects-using-this-api).
 
 ## Quick start
 
-The same files are on `tafsir.quranapis.com` and on jsDelivr. Use one as the main address and the other as the fallback.
+The same files are on `tafsir.quranapis.com` and on jsDelivr. Use one as the main address and the other as the fallback. In your code, `tafsir.quranapis.com` needs [the name of your app](#send-the-name-of-your-app).
 
 Get the list of editions:
 
@@ -69,7 +70,10 @@ https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir/en-al-jalalayn/1/1.js
 URL structure:
 
 ```text
-# Tafsir API
+# Tafsir API, websites
+https://tafsir.quranapis.com/app/{your-app}/tafsir/{endpoint}
+
+# Tafsir API, other apps (with a User-Agent)
 https://tafsir.quranapis.com/tafsir/{endpoint}
 
 # jsDelivr
@@ -97,17 +101,30 @@ An ayah without text has no `{ayah}.json` file, so the request returns 404. Read
 - Save the files in your app. The text does not change often.
 - To download full editions, clone this repository.
 
-### Tell us about your app
+## Send the name of your app
 
-This is optional. If you have a mobile, desktop or server app, send a `User-Agent` header with the name, the version and a link:
+`tafsir.quranapis.com` requires the name of your app. Without a name, it returns HTTP 403. You do not need an API key or an account. jsDelivr does not need a name.
 
-```text
-User-Agent: MyQuranApp/1.2.0 (+https://example.com)
+**Websites and web apps**: put the name in the URL, after `/app/`. Browsers do not let a web page change the `User-Agent`.
+
+```js
+const base = "https://tafsir.quranapis.com/app/my-quran-site/tafsir";
+const surah = await fetch(`${base}/en-al-jalalayn/1.json`).then((r) => r.json());
 ```
 
-We use it to count the requests from each app, and to contact you if there is a problem. Do not put data about your users in it.
+**Mobile, desktop and server apps**: send a `User-Agent` header with the name, the version and a link in this format. The `(+` before the link is necessary.
 
-Web pages do not have to do this, because browsers set this header themselves. Do not add other custom headers in a web page. The browser then sends an extra request first, and the API refuses it.
+```bash
+curl -A "MyQuranApp/1.2.0 (+https://example.com)" https://tafsir.quranapis.com/tafsir/en-al-jalalayn/1.json
+```
+
+If you cannot change the `User-Agent`, put the name in the URL.
+
+- Use only letters, numbers, `-`, `.` and `_` in the name. You can add the version, for example `my-quran-site-1.2.0`.
+- Use the same name for all users. Do not put data about your users in it.
+- Do not add custom headers in a web page. The browser then sends an extra request first, and the API refuses it.
+
+We use the name to count the requests from each app, and to contact you if there is a problem. You can open the links in this document in a browser without a name.
 
 ## Versioning
 
@@ -125,7 +142,7 @@ To pin a version, use jsDelivr:
 
 | CDN | Base URL | Notes |
 | --- | -------- | ----- |
-| **Tafsir API** (primary) | `https://tafsir.quranapis.com/tafsir` | Current data only, no version in the URL |
+| **Tafsir API** (primary) | `https://tafsir.quranapis.com/tafsir` | Current data only, no version in the URL. Needs [the name of your app](#send-the-name-of-your-app) |
 | jsDelivr (fallback) | `https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir` | Pin an exact tag. Fallback domains: `fastly.jsdelivr.net`, `gcore.jsdelivr.net` |
 | GitHack | `https://rawcdn.githack.com/spa5k/tafsir_api/main/tafsir` | Dev tier: `raw.githack.com` |
 | Statically | `https://cdn.statically.io/gh/spa5k/tafsir_api/main/tafsir` | |
