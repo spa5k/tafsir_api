@@ -1,0 +1,64 @@
+name: Publish to Cloudflare R2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tafsir/**"
+      - "data/**"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Show the changes, but do not publish them
+        type: boolean
+        default: true
+      max_delete:
+        description: Stop if more files than this must be deleted
+        type: number
+        default: 1000
+
+permissions:
+  contents: read
+
+# One sync at a time. A sync that is in progress always finishes.
+concurrency:
+  group: publish-r2
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # This environment has the R2 secrets. It accepts only the main branch, and the
+    # repository owner must approve each run.
+    environment: r2-production
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install rclone
+        env:
+          VERSION: v1.76.1
+          SHA256: 76e009a1d5d9325eeec3f9e0f6140c48f7b06a8cc66cec4d8ce8f1024ffa6c31
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o rclone.zip "https://downloads.rclone.org/$VERSION/rclone-$VERSION-linux-amd64.zip"
+          echo "$SHA256  rclone.zip" | sha256sum --check
+          unzip -q rclone.zip
+          sudo install "rclone-$VERSION-linux-amd64/rclone" /usr/local/bin/rclone
+
+      - name: Sync
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          MAX_DELETE: ${{ inputs.max_delete || 1000 }}
+          DRY_RUN: ${{ inputs.dry_run == true }}
+        run: |
+          args=(--max-delete "$MAX_DELETE")
+          if [ "$DRY_RUN" = true ]; then
+            args+=(--dry-run)
+          fi
+          scripts/sync_r2.sh "${args[@]}"
