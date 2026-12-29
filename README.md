@@ -97,6 +97,18 @@ An ayah without text has no `{ayah}.json` file, so the request returns 404. Read
 - Save the files in your app. The text does not change often.
 - To download full editions, clone this repository.
 
+### Tell us about your app
+
+This is optional. If you have a mobile, desktop or server app, send a `User-Agent` header with the name, the version and a link:
+
+```text
+User-Agent: MyQuranApp/1.2.0 (+https://example.com)
+```
+
+We use it to count the requests from each app, and to contact you if there is a problem. Do not put data about your users in it.
+
+Web pages do not have to do this, because browsers set this header themselves. Do not add other custom headers in a web page. The browser then sends an extra request first, and the API refuses it.
+
 ## Versioning
 
 `tafsir.quranapis.com` serves only the current data. After an update, it can serve the old files for up to one day.
@@ -165,6 +177,8 @@ scripts/sync_r2.sh --dry-run
 ```
 
 After an update, the CDN can serve the old files for up to one day. To update sooner, purge the Cloudflare cache.
+
+`scripts/stats.py` shows the number of requests, the most used editions and the apps that use the API. It does not read IP addresses.
 
 ## Latest release
 
