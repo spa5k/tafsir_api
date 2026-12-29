@@ -193,6 +193,8 @@ export R2_ACCOUNT_ID=... R2_ACCESS_KEY_ID=... R2_SECRET_ACCESS_KEY=... R2_BUCKET
 scripts/sync_r2.sh --dry-run
 ```
 
+The [publish workflow](.github/workflows/publish.yml) runs this script when a change to `tafsir/` or `data/` is merged to `main`. The repository owner must approve each run. The four variables are secrets of the `r2-production` environment, which accepts only the `main` branch. The sync stops if it must delete more than 1,000 files. If you removed an edition, run the workflow manually from `main` with a higher `max_delete` and without `dry_run`.
+
 After an update, the CDN can serve the old files for up to one day. To update sooner, purge the Cloudflare cache.
 
 `scripts/stats.py` shows the number of requests, the most used editions and the apps that use the API. It does not read IP addresses.
