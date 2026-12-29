@@ -12,7 +12,8 @@ Needs the Cloudflare CLI (``cf``) with a login, and these variables:
 Usage: ``scripts/stats.py [--days 30] [--top 15]``
 
 Cloudflare samples busy traffic, so the numbers are estimates. The editions are
-counted from the 10,000 most requested files.
+counted from the 10,000 most requested URLs, and so are the app names in the URL
+(``/app/NAME/tafsir/...``).
 """
 
 import argparse
@@ -71,8 +72,12 @@ def main():
 
     served = "AND edgeResponseStatus = 200"
     editions = collections.Counter()
+    url_apps = collections.Counter()
     for path, requests in query("clientRequestPath", served, args.days, MAX_ROWS):
         parts = path.split("/")
+        if len(parts) > 3 and parts[1] == "app":
+            url_apps[parts[2]] += requests
+            parts = parts[:1] + parts[3:]
         if len(parts) > 3 and parts[1] == "tafsir":
             editions[parts[2]] += requests
     apps = query("userAgent", served, args.days, args.top)
@@ -80,7 +85,8 @@ def main():
     print(f"{HOST}, last {args.days} days: {total:,} requests")
     show("HTTP status", statuses, total)
     show("Editions", editions.most_common(args.top), total)
-    show("Apps (User-Agent, successful requests)", apps, total)
+    show("Apps (name in the URL)", url_apps.most_common(args.top), total)
+    show("Apps (User-Agent)", apps, total)
 
 
 if __name__ == "__main__":
